@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>내 트럭 사고팔기 · 넘버 시세 | 디젤트럭석사맨</title>
+<style>
+  :root {
+    --bg: #F3F5F8;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --navy: #0B1B36;
+    --amber: #D97706;
+    --amber-bg: #FEF3C7;
+    --green: #059669;
+    --kakao: #FEE500;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0B1B36 0%, #172E59 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 24px rgba(11, 27, 54, 0.16);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    color: #FCD34D;
+    border: 1px solid rgba(252, 211, 77, 0.35);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #CBD5E1;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .pills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .pills.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pill {
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 11px 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.14s ease;
+  }
+  .pill small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .pill.active {
+    border-color: var(--navy);
+    background: #EFF6FF;
+    color: var(--navy);
+  }
+  .pill.active small {
+    color: #1E40AF;
+  }
+  .field {
+    margin-bottom: 12px;
+  }
+  .field:last-child {
+    margin-bottom: 0;
+  }
+  .field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  input[type="text"],
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-2);
+    outline: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--navy);
+    background: #fff;
+  }
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .unit {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* Photo upload */
+  .shot-guide {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .shot-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .shot-num {
+    display: inline-block;
+    background: var(--navy);
+    color: #FCD34D;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .shot-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .shot-tip {
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .photo-drop {
+    display: block;
+    border: 2px dashed #94A3B8;
+    border-radius: 14px;
+    background: var(--surface-2);
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .photo-drop:hover {
+    border-color: var(--navy);
+    background: #EFF6FF;
+  }
+  .photo-drop input {
+    display: none;
+  }
+  .photo-drop-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .photo-drop-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .photo-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    aspect-ratio: 4 / 3;
+    background: #E2E8F0;
+  }
+  .photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-del {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Result Card */
+  .result-card {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .result-sub {
+    font-size: 12.5px;
+    color: #93C5FD;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .result-big {
+    font-size: 27px;
+    font-weight: 900;
+    color: #FCD34D;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .result-note {
+    font-size: 12.5px;
+    color: #CBD5E1;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+  .summary-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #E2E8F0;
+    white-space: pre-wrap;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .cta-stack {
+    display: grid;
+    gap: 8px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-primary {
+    background: #F59E0B;
+    color: #0F172A;
+  }
+  .btn-kakao {
+    background: var(--kakao);
+    color: #191919;
+  }
+  .btn-copy {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+  .toast {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(52, 211, 153, 0.2);
+    color: #6EE7B7;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .toast.show {
+    display: block;
+  }
+  details.more-box {
+    margin-top: 10px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+  }
+  details.more-box summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.more-box summary::after {
+    content: "선택 입력 ▾";
+    color: var(--amber);
+    font-size: 12px;
+  }
+  details.more-box[open] summary::after {
+    content: "접기 ▴";
+  }
+  details.more-box .more-body {
+    margin-top: 10px;
+  }
+  .foot-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .private-toggle {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .private-pin-box {
+    margin-top: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    display: none;
+  }
+  .private-pin-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .private-pin-row input {
+    flex: 1;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .private-pin-row button {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .private-panel {
+    display: none;
+    margin-top: 12px;
+    background: #0F172A;
+    color: #F8FAFC;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .private-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .private-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #FCD34D;
+  }
+  .private-lock-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #1E293B;
+    color: #CBD5E1;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .dealer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .dealer-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    border-radius: 10px;
+    background: #1E293B;
+    border: 1px solid #334155;
+    color: #93C5FD;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #334155;
+    font-size: 13px;
+  }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-label { color: #94A3B8; flex-shrink: 0; }
+  .calc-input, .calc-select {
+    background: #1E293B;
+    color: #F8FAFC;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: right;
+    min-width: 145px;
+    min-height: 36px;
+  }
+  .calc-btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    background: #2563EB;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .calc-result {
+    margin-top: 12px;
+    background: #1E293B;
+    border: 1px solid #3B82F6;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .calc-total {
+    font-size: 22px;
+    font-weight: 900;
+    color: #60A5FA;
+    text-align: center;
+  }
+  .calc-sub {
+    font-size: 12px;
+    color: #94A3B8;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-badge">디젤트럭석사맨 · 무료 시세 확인 &amp; 상담</div>
+    <h1>내 트럭 사고팔기 · 넘버 견적</h1>
+    <p>팔기·사기 고르시고 조건만 입력하시면 판매·번호판 시세 확인부터 당일 상담까지 한 번에 연결돼요.</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <div class="step-head">
+      <span class="step-num">1</span>
+      <span class="step-title">거래 선택 &amp; 차량 정보</span>
+    </div>
+
+    <div class="pills" id="modeGroup" style="margin-bottom:14px;">
+      <button type="button" class="pill active" data-mode="sell">🚛 내 차 팔기<small>사진·등록증 올리고 최고가</small></button>
+      <button type="button" class="pill" data-mode="buy">🛒 트럭 사기<small>실매물·원부0·넘버 일괄</small></button>
+    </div>
+
+    <div class="field" style="margin-bottom:12px;">
+      <label class="field-label" for="quickSearch">🔍 한 칸 간편 검색 (입력하면 자동 선택돼요)</label>
+      <input type="text" id="quickSearch" placeholder="예: 1톤 윙바디 22년식, 5톤 카고 19년식">
+    </div>
+
+    <span class="field-label">어떤 차를 파시나요?</span>
+    <div class="pills" id="tonGroup">
+      <button type="button" class="pill active" data-ton="1톤 (포터·봉고)" data-key="1t">1톤<small>포터2 · 봉고3</small></button>
+      <button type="button" class="pill" data-ton="2.5~3.5톤 (마이티)" data-key="2.5t">2.5~3.5톤<small>마이티 등</small></button>
+      <button type="button" class="pill" data-ton="4.5~5톤 (메가·프리마)" data-key="5t">4.5~5톤<small>중형 카고·윙</small></button>
+      <button type="button" class="pill" data-ton="대형·특장·넘버만" data-key="heavy">대형·특장<small>또는 넘버만 매매</small></button>
+    </div>
+
+    <span class="field-label">어떤 형태인가요?</span>
+    <div class="pills cols-3" id="bodyGroup">
+      <button type="button" class="pill active" data-body="카고">카고</button>
+      <button type="button" class="pill" data-body="윙바디">윙바디</button>
+      <button type="button" class="pill" data-body="냉장·냉동탑">냉장·냉동</button>
+      <button type="button" class="pill" data-body="일반 탑차">탑차</button>
+      <button type="button" class="pill" data-body="추레라·트레일러">추레라</button>
+      <button type="button" class="pill" data-body="덤프·특수·기타">덤프·특수</button>
+    </div>
+
+    <span class="field-label">번호판은 어떻게 되나요?</span>
+    <div class="pills cols-3" id="plateGroup">
+      <button type="button" class="pill active" data-plate="차+영업용넘버">차 + 넘버<small>일괄 거래</small></button>
+      <button type="button" class="pill" data-plate="차량만(흰넘버)">차량만<small>넘버 없음</small></button>
+      <button type="button" class="pill" data-plate="영업용넘버만">넘버만<small>양도·매매</small></button>
+    </div>
+
+    <div id="plateKindWrap">
+      <span class="field-label">영업용 넘버 종류 (선택 시 넘버 시세 자동 합산)</span>
+      <div class="pills cols-3" id="plateKindGroup">
+        <button type="button" class="pill active" data-pk="auto">자동 맞춤<small>차종 기준</small></button>
+        <button type="button" class="pill" data-pk="1t">개인소형<small>2,650~2,750</small></button>
+        <button type="button" class="pill" data-pk="2.5t">개인중형<small>1,900~2,100</small></button>
+        <button type="button" class="pill" data-pk="dump">개별덤프<small>3,600~3,800</small></button>
+        <button type="button" class="pill" data-pk="heavy">개인대형<small>2,800~3,200</small></button>
+        <button type="button" class="pill" data-pk="trailer">추레라<small>4,800~5,200</small></button>
+      </div>
+    </div>
+
+    <div class="two-col" style="align-items:start; gap:10px;">
+      <div class="field" style="min-width:0;">
+        <label class="field-label" for="carNum" style="white-space:nowrap;">차량번호 (자동 인식)</label>
+        <input type="text" id="carNum" placeholder="예: 82바1234">
+        <div id="plateDetectBadge" style="margin-top:5px; font-size:11.5px; font-weight:700; color:#64748B;"></div>
+      </div>
+      <div class="field" style="min-width:0;">
+        <label class="field-label" for="carYear" style="white-space:nowrap;">연식 / 주행거리</label>
+        <input type="text" id="carYear" placeholder="예: 22년식 · 12만km">
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:10px;">
+      <label class="field-label" id="hopePriceLabel" for="hopePrice">판매 희망가 (부가세 별도 · 선택)</label>
+      <div class="input-row">
+        <input type="number" id="hopePrice" placeholder="예: 3500 (모르면 비워 두세요)" min="0" step="50">
+        <span class="unit">만 원</span>
+      </div>
+    </div>
+
+    <details class="more-box" id="sellOnlyDetails">
+      <summary>💰 저당·할부·압류 · 미납 지입료 체크 (선택)</summary>
+      <div class="more-body">
+        <div class="two-col">
+          <div class="field">
+            <label class="field-label" for="debtState">원부(갑구·을구) 상태</label>
+            <select id="debtState">
+              <option value="없음 (깨끗함)">없음 (깨끗함)</option>
+              <option value="할부·저당 있음">할부·저당(을구) 있음</option>
+              <option value="압류·세금 체납 있음">압류·가압류(갑구) 있음</option>
+              <option value="잘 모름 (무료 조회 부탁)">잘 모름 (무료 조회 부탁)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="debtAmount">남은 할부·압류 금액</label>
+            <div class="input-row">
+              <input type="number" id="debtAmount" value="0" min="0" step="50">
+              <span class="unit">만 원</span>
+            </div>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label class="field-label" for="plateTransferState">영업용 번호판 양도 · 미납 지입료 여부</label>
+          <select id="plateTransferState">
+            <option value="해당 없음 / 확인 필요">해당 없음 / 상담 시 확인</option>
+            <option value="번호판 양도 가능 · 미납 지입료 없음">번호판 양도 가능 · 미납 지입료 없음</option>
+            <option value="미납 지입료 있음 · 운수사 확인 필요">미납 지입료 있음 · 운수사 확인 필요</option>
+          </select>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card" id="photoCard">
+    <div class="step-head">
+      <span class="step-num">2</span>
+      <span class="step-title">딱 6컷만 찍어 올리세요 (최대 6장)</span>
+    </div>
+
+    <div class="shot-guide">
+      <div class="shot-card">
+        <span class="shot-num">1컷</span>
+        <div class="shot-name">📄 차량등록증</div>
+        <div class="shot-tip">뒷자리 가려도 OK<br>연식·제원 확인</div>
+      </div>
+      <div class="shot-card">
+        <span class="shot-num">2컷</span>
+        <div class="shot-name">🚛 앞측면 45도</div>
+        <div class="shot-tip">차 전체·번호판<br>탑/윙바디 보이게</div>
+      </div>
+      <div class="shot-card">
+        <span class="shot-num">3컷</span>
+        <div class="shot-name">📦 뒷면·적재함</div>
+        <div class="shot-tip">바닥 철판·갈비대<br>리프트·문짝 상태</div>
+      </div>
+      <div class="shot-card">
+        <span class="shot-num">4컷</span>
+        <div class="shot-name">⏱️ 계기판</div>
+        <div class="shot-tip">시동 켠 상태로<br>주행거리·경고등</div>
+      </div>
+      <div class="shot-card">
+        <span class="shot-num">5컷</span>
+        <div class="shot-name">🛞 하부·타이어</div>
+        <div class="shot-tip">프레임 부식·누유<br>타이어 트레드</div>
+      </div>
+      <div class="shot-card">
+        <span class="shot-num">6컷</span>
+        <div class="shot-name">💺 운전석 실내</div>
+        <div class="shot-tip">시트·기어봉·옵션<br>(무시동히터 등)</div>
+      </div>
+    </div>
+
+    <label class="photo-drop" for="photoInput">
+      <input type="file" id="photoInput" accept="image/*" multiple>
+      <div class="photo-drop-title">📷 눌러서 6컷 선택 / 바로 찍기</div>
+      <div class="photo-drop-sub">6컷 다 없어도 있는 사진만 먼저 올려 주시면 바로 견적 봐드려요!</div>
+    </label>
+    <div class="photo-grid" id="photoGrid"></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="result-card">
+    <div class="result-sub">선택하신 조건 · 번호판 기준 대략적 예상 시세</div>
+    <div class="result-big" id="summaryHeadline">1톤 카고 · 차+영업용넘버</div>
+    <div id="estimatedRangeBox" style="background:rgba(245,158,11,0.16); border:1px solid rgba(252,211,77,0.4); border-radius:12px; padding:11px 13px; margin-bottom:10px;">
+      <div style="font-size:11.5px; color:#FCD34D; font-weight:700;">💡 차량 참고가 + 번호판 시세 합산 예상 범위</div>
+      <div id="estimatedRangeVal" style="font-size:20px; font-weight:900; color:#FFFFFF; margin-top:2px;">약 4,040만 ~ 4,830만 원</div>
+      <div id="estimatedRangeBreak" style="font-size:11.5px; color:#E2E8F0; margin-top:2px;">차량 약 1,390~2,080만 + 개인소형 넘버 2,650~2,750만</div>
+    </div>
+    <div class="result-note" id="truckSaleNote">
+      🚛 <strong>차량 판매 참고 시세 (2026.12.17 기준 · 시장 실매물 기준)</strong><br>
+      <span id="salePriceText">• 1톤 포터2·봉고3 카고: 25년식 2,000~2,080만 / 23~24년식 1,850~1,900만 / 20~22년식 1,390~1,700만<br>• 파워게이트·윙바디 특장: 동급 대비 +500만 이상</span>
+    </div>
+    <div class="result-note" id="plateMarketNote">
+      📊 <strong>디젤트럭 영업용 번호판 시세 (2026.12.14 월요일 기준 · 매월 갱신)</strong>
+      <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:12px;">
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.2); color:#FCD34D;">
+          <th style="text-align:left; padding:4px 0;">매매번호판</th>
+          <th style="text-align:right; padding:4px 0;">시세 (연식·취등록세 변동)</th>
+        </tr>
+        <tr><td style="padding:3px 0;">개인소형 (1.4톤 이하)</td><td style="text-align:right; font-weight:700;">2,650 ~ 2,750만 원</td></tr>
+        <tr><td style="padding:3px 0;">개인중형 (1.5~16톤)</td><td style="text-align:right; font-weight:700;">1,900 ~ 2,100만 원</td></tr>
+        <tr><td style="padding:3px 0;">개별덤프</td><td style="text-align:right; font-weight:700;">3,600 ~ 3,800만 원</td></tr>
+        <tr><td style="padding:3px 0;">개인대형 (17톤 이상)</td><td style="text-align:right; font-weight:700;">2,800 ~ 3,200만 원</td></tr>
+        <tr><td style="padding:3px 0;">추레라</td><td style="text-align:right; font-weight:700;">4,800 ~ 5,200만 원</td></tr>
+        <tr><td style="padding:3px 0;">주선면허</td><td style="text-align:right; font-weight:700;">6,400 ~ 6,600만 원</td></tr>
+      </table>
+      <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:12px;">
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.2); color:#93C5FD;">
+          <th style="text-align:left; padding:4px 0;">임대번호판</th>
+          <th style="text-align:center; padding:4px 0;">평균 T.O</th>
+          <th style="text-align:right; padding:4px 0;">지입료(VAT별도)</th>
+        </tr>
+        <tr><td style="padding:3px 0;">1톤이하 ~ 3.5톤</td><td style="text-align:center;">150 ~ 250만</td><td style="text-align:right; font-weight:700;">25만 원</td></tr>
+        <tr><td style="padding:3px 0;">4.5톤 ~ 5톤</td><td style="text-align:center;">150 ~ 250만</td><td style="text-align:right; font-weight:700;">25만 원</td></tr>
+        <tr><td style="padding:3px 0;">5.5톤 ~ 13톤</td><td style="text-align:center;">150 ~ 250만</td><td style="text-align:right; font-weight:700;">25만 원</td></tr>
+        <tr><td style="padding:3px 0;">14톤 ~ 25톤</td><td style="text-align:center;">150 ~ 250만</td><td style="text-align:right; font-weight:700;">30만 원</td></tr>
+      </table>
+    </div>
+    <div class="result-note" id="summaryText">
+      자동차등록원부(갑구·을구) 저당·압류·할부 잔액 조회부터 영업용 번호판 양도 가능 여부·미납 지입료 확인까지 원스톱으로 처리해 드립니다. (수수료 0원)
+    </div>
+    <details class="more-box" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.22); color:#E2E8F0; margin-bottom:12px;">
+      <summary style="color:#FCD34D;">⛽ 영업용 유가보조금 부정수급 이력 확인 · 바로 전화</summary>
+      <div class="more-body" style="font-size:12px; line-height:1.55; color:#CBD5E1;">
+        • <strong>승계 주의:</strong> 양도인의 부정수급 행정제재가 양수인에게 승계될 수 있어요.<br>
+        • <strong>관할 확인:</strong> 등록증·허가증의 <strong>‘사용본거지(시·군·구)’</strong>를 꼭 확인하세요.<br>
+        • <strong>확인 방법:</strong> 해당 시·군·구청 교통행정과에 파는 분 동의를 받아 지급·부정수급 내역 조회 요청
+        <div style="margin-top:10px; padding:10px; border-radius:10px; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.14);">
+          <label style="display:block; font-size:11px; color:#94A3B8; margin-bottom:6px;">사용본거지(시·도 → 시·군·구) 선택 시 관할 직통번호 바로 연결 (전국 240곳)</label>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <select id="sidoSelect" style="width:36%; padding:8px 8px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#0F172A; color:#F8FAFC; font-size:13px;"></select>
+            <select id="sigunguSelect" style="width:64%; padding:8px 8px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#0F172A; color:#F8FAFC; font-size:13px;"></select>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a id="regionTelBtn" href="tel:031-481-2183" style="flex:1; min-width:140px; text-align:center; padding:9px 10px; border-radius:8px; background:#F59E0B; color:#111827; font-weight:800; text-decoration:none; font-size:12px;">📞 담당 부서 전화 (031-481-2183)</a>
+            <a href="tel:1588-8713" style="flex:1; min-width:130px; text-align:center; padding:9px 10px; border-radius:8px; background:rgba(255,255,255,0.14); color:#F8FAFC; font-weight:700; text-decoration:none; font-size:12px;">⛽ 통합한도 1588-8713</a>
+          </div>
+          <div id="regionDesc" style="margin-top:6px; font-size:11px; color:#CBD5E1;">경기 안산시 (유가보조금 담당) · 교통행정과(유가보조금) · <a href="https://www.truckcard.kr" style="color:#93C5FD;">truckcard.kr</a></div>
+        </div>
+      </div>
+    </details>
+    <div class="summary-box" id="summaryBox"></div>
+
+    <div class="cta-stack">
+            <a class="btn btn-primary" href="tel:01093799982">📞 전화로 10초 만에 시세 듣기 (010-9379-9982)</a>
+      <div class="two-col" style="margin-top:2px;">
+        <a class="btn btn-copy" style="font-size:12.5px; padding:11px 8px;" href="https://www.gov.kr/">🏛️ 정부24 원부 무료조회</a>
+        <a class="btn btn-copy" style="font-size:12.5px; padding:11px 8px;" href="https://www.ecar.go.kr/">🚗 자동차민원 원부조회</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-note">디젤트럭석사맨 · 전국 출장 무료 견적 · 원부(압류·저당) 무료 조회</div>
+</div>
+<script>
+  const SALE_PRICES = {
+    '1t': '• 1톤 포터2·봉고3 카고: 25년식 2,000~2,080만 / 23~24년식 1,850~1,900만 / 20~22년식 1,390~1,700만<br>• 파워게이트·윙바디 특장: 동급 대비 +500만 이상 (연식·주행별 상이)',
+    '2.5t': '• 2.5~3.5톤 마이티 카고: 21~23년식 2,750~4,850만 / 18~20년식 2,400~3,950만<br>• 윙바디·냉동탑 등 특장: 카고 대비 +500~1,500만 (연식·주행별 상이)',
+    '5t': '• 4.5~5톤 메가·프리마 카고: 19~20년식 5,200~7,000만 / 16~18년식 3,300~5,500만<br>• 윙바디·축차: 동급 대비 +600만 이상 (연식·주행별 상이)',
+    'heavy': '• 25톤 카고: 프리마 16~18년식 5,600~7,900만 / 엑시언트 19년식~ 1억 이상<br>• 5톤 덤프: 3,400~3,500만 (제원·특장 상태별 상이)'
+  };
+
+  const PLATE_MARKET = {
+    '1t': { name: '개인소형 넘버', min: 2650, max: 2750 },
+    '2.5t': { name: '개인중형 넘버', min: 1900, max: 2100 },
+    '5t': { name: '개인중형 넘버', min: 1900, max: 2100 },
+    'heavy': { name: '개인대형 넘버', min: 2800, max: 3200 },
+    'trailer': { name: '추레라 넘버', min: 4800, max: 5200 },
+    'dump': { name: '개별덤프 넘버', min: 3600, max: 3800 }
+  };
+
+  const TRUCK_RANGE = {
+    '1t': { min: 1390, max: 2080 },
+    '2.5t': { min: 2400, max: 4850 },
+    '5t': { min: 3300, max: 7000 },
+    'heavy': { min: 5600, max: 11000 }
+  };
+
+  let state = {
+    mode: 'sell',
+    ton: '1톤 (포터·봉고)',
+    tonKey: '1t',
+    body: '카고',
+    plate: '차+영업용넘버',
+    plateKind: 'auto',
+    detectedPlateType: '미입력',
+    photos: []
+  };
+
+  const quickSearchEl = document.getElementById('quickSearch');
+  const hopePriceLabelEl = document.getElementById('hopePriceLabel');
+  const sellOnlyDetailsEl = document.getElementById('sellOnlyDetails');
+  const photoCardEl = document.getElementById('photoCard');
+  const carNumEl = document.getElementById('carNum');
+  const plateDetectBadge = document.getElementById('plateDetectBadge');
+  const carYearEl = document.getElementById('carYear');
+  const hopePriceEl = document.getElementById('hopePrice');
+  const debtStateEl = document.getElementById('debtState');
+  const debtAmountEl = document.getElementById('debtAmount');
+  const plateTransferEl = document.getElementById('plateTransferState');
+  const photoInput = document.getElementById('photoInput');
+  const photoGrid = document.getElementById('photoGrid');
+  const summaryBox = document.getElementById('summaryBox');
+
+  function detectPlateInfo(raw) {
+    const clean = raw.replace(/\s+/g, '');
+    const m = clean.match(/^(\d{2,3})([가-힣])(\d{4})$/);
+    if (!m) {
+      if (clean.length === 0) {
+        plateDetectBadge.textContent = '';
+        state.detectedPlateType = '미입력';
+      } else {
+        plateDetectBadge.style.color = '#64748B';
+        plateDetectBadge.textContent = '번호판 형식 예: 82바1234 또는 82로2646';
+        state.detectedPlateType = '확인 필요';
+      }
+      return;
+    }
+    const front = Number(m[1]);
+    const hangul = m[2];
+    const isCommercial = ['아', '바', '사', '자', '배'].includes(hangul);
+    const isTruckNum = (front >= 80 && front <= 99) || (front >= 800 && front <= 999);
+    const kindTxt = isTruckNum ? '화물·특수' : '일반';
+    if (isCommercial) {
+      plateDetectBadge.style.color = '#D97706';
+      plateDetectBadge.textContent = hangul === '배'
+        ? `🟡 영업용 택배 넘버(${kindTxt} · '${hangul}') 인식됨 → 넘버 시세 포함`
+        : `🟡 영업용 노란넘버(${kindTxt} · '${hangul}') 인식됨 → 넘버 시세 포함`;
+      state.detectedPlateType = `영업용('${hangul}')`;
+    } else {
+      plateDetectBadge.style.color = '#059669';
+      plateDetectBadge.textContent = `⚪ 자가용 흰넘버(${kindTxt} · '${hangul}') 인식됨 → 차량 단독 시세`;
+      state.detectedPlateType = `자가용 흰넘버('${hangul}')`;
+    }
+  }
+
+  function getPlateSpec() {
+    if (state.plateKind !== 'auto' && PLATE_MARKET[state.plateKind]) {
+      return PLATE_MARKET[state.plateKind];
+    }
+    if (state.body === '추레라·트레일러') return PLATE_MARKET.trailer;
+    if (state.body === '덤프·특수·기타' && state.tonKey !== '1t') return PLATE_MARKET.dump;
+    return PLATE_MARKET[state.tonKey] || PLATE_MARKET['1t'];
+  }
+
+  function getYearAdjustedTruckRange() {
+    const base = TRUCK_RANGE[state.tonKey] || TRUCK_RANGE['1t'];
+    let min = base.min;
+    let max = base.max;
+    if (state.body === '윙바디' || state.body === '냉장·냉동탑') {
+      min += 500;
+      max += 800;
+    }
+    const ym = carYearEl.value.match(/(?:20)?(\d{2})/);
+    if (ym) {
+      const yr = Number(ym[1]);
+      if (yr >= 23) {
+        min = Math.round(min + (max - min) * 0.55);
+      } else if (yr <= 17) {
+        max = Math.round(min + (max - min) * 0.5);
+      }
+    }
+    return { min, max };
+  }
+
+  function buildMessage() {
+    const isBuy = state.mode === 'buy';
+    const hopeTxt = Number(hopePriceEl.value) > 0 ? `${Number(hopePriceEl.value).toLocaleString('ko-KR')}만 원 (부가세 별도)` : '시세 상담 후 결정';
+    const lines = [
+      isBuy ? '[트럭 구매 무료 상담 요청]' : '[내 트럭 팔기 무료 견적 요청]',
+      `• 차종/형태: ${state.ton} · ${state.body}`,
+      `• 희망 형태: ${state.plate}`,
+      ...(isBuy ? [] : [`• 차량번호: ${carNumEl.value.trim() || '상담 시 안내'}${state.detectedPlateType !== '미입력' ? ' [' + state.detectedPlateType + ']' : ''}`]),
+      `• 연식/주행: ${carYearEl.value.trim() || '상담 시 안내'}`,
+      `• ${isBuy ? '희망 예산' : '판매 희망가'}: ${hopeTxt}`,
+      ...(isBuy ? [] : [
+        `• 저당/압류(원부): ${debtStateEl.value}${Number(debtAmountEl.value) > 0 ? ' (약 ' + Number(debtAmountEl.value).toLocaleString('ko-KR') + '만 원)' : ''}`,
+        `• 넘버 양도/지입료: ${plateTransferEl.value}`,
+        `• 사진/등록증: ${state.photos.length}장 준비됨`
+      ])
+    ];
+    return lines.join('\n');
+  }
+
+  function updateSummary() {
+    const isBuy = state.mode === 'buy';
+    photoCardEl.style.display = isBuy ? 'none' : 'block';
+    sellOnlyDetailsEl.style.display = isBuy ? 'none' : 'block';
+    document.getElementById('plateKindWrap').style.display = state.plate === '차량만(흰넘버)' ? 'none' : 'block';
+    hopePriceLabelEl.textContent = isBuy ? '희망 구매 예산 (부가세 별도 · 선택)' : '판매 희망가 (부가세 별도 · 선택)';
+    const numTxt = !isBuy && carNumEl.value.trim() ? ` (${carNumEl.value.trim()})` : '';
+    document.getElementById('summaryHeadline').textContent = `${isBuy ? '[사기] ' : '[팔기] '}${state.ton} ${state.body} · ${state.plate}${numTxt}`;
+    document.getElementById('salePriceText').innerHTML = SALE_PRICES[state.tonKey] || SALE_PRICES['1t'];
+
+    const tr = getYearAdjustedTruckRange();
+    const pl = getPlateSpec();
+    let totalMin = 0, totalMax = 0, breakTxt = '';
+    if (state.plate === '차량만(흰넘버)') {
+      totalMin = tr.min; totalMax = tr.max;
+      breakTxt = `차량 참고가 약 ${tr.min.toLocaleString('ko-KR')}~${tr.max.toLocaleString('ko-KR')}만 (번호판 미포함)`;
+    } else if (state.plate === '영업용넘버만') {
+      totalMin = pl.min; totalMax = pl.max;
+      breakTxt = `${pl.name} 시세 ${pl.min.toLocaleString('ko-KR')}~${pl.max.toLocaleString('ko-KR')}만 (차량 제외)`;
+    } else {
+      totalMin = tr.min + pl.min; totalMax = tr.max + pl.max;
+      breakTxt = `차량 약 ${tr.min.toLocaleString('ko-KR')}~${tr.max.toLocaleString('ko-KR')}만 + ${pl.name} ${pl.min.toLocaleString('ko-KR')}~${pl.max.toLocaleString('ko-KR')}만`;
+    }
+    document.getElementById('estimatedRangeVal').textContent = `약 ${totalMin.toLocaleString('ko-KR')}만 ~ ${totalMax.toLocaleString('ko-KR')}만 원`;
+    document.getElementById('estimatedRangeBreak').textContent = breakTxt;
+
+    const debtVal = Number(debtAmountEl.value) || 0;
+    const debtInfo = debtVal > 0
+      ? `남은 할부·저당·압류 약 ${debtVal.toLocaleString('ko-KR')}만 원도 매입 대금에서 깔끔하게 동시 상환·말소해 드립니다.`
+      : `자동차등록원부(갑구·을구) 저당·압류 조회부터 번호판 양도·미납 지입료 확인까지 원스톱으로 처리해 드립니다.`;
+    const photoCnt = state.photos.length > 0 ? ` (사진 ${state.photos.length}장 준비됨)` : '';
+    document.getElementById('summaryText').textContent = debtInfo + photoCnt;
+    summaryBox.textContent = buildMessage();
+  }
+
+  document.querySelectorAll('#modeGroup .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#modeGroup .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.mode = btn.dataset.mode;
+      updateSummary();
+    });
+  });
+
+  document.querySelectorAll('#tonGroup .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tonGroup .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.ton = btn.dataset.ton;
+      state.tonKey = btn.dataset.key || '1t';
+      updateSummary();
+    });
+  });
+
+  document.querySelectorAll('#bodyGroup .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#bodyGroup .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.body = btn.dataset.body;
+      updateSummary();
+    });
+  });
+
+  document.querySelectorAll('#plateGroup .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#plateGroup .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.plate = btn.dataset.plate;
+      updateSummary();
+    });
+  });
+
+  document.querySelectorAll('#plateKindGroup .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#plateKindGroup .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.plateKind = btn.dataset.pk;
+      updateSummary();
+    });
+  });
+
+  quickSearchEl.addEventListener('input', () => {
+    const q = quickSearchEl.value.trim();
+    if (!q) return;
+    let tonKey = null;
+    if (/1\s*톤|포터|봉고/.test(q)) tonKey = '1t';
+    else if (/2\.?5\s*톤|3\.?5\s*톤|마이티/.test(q)) tonKey = '2.5t';
+    else if (/4\.?5\s*톤|5\s*톤|메가|프리마/.test(q)) tonKey = '5t';
+    else if (/대형|14\s*톤|25\s*톤|덤프|추레라|트레일러|특장|엑시언트/.test(q)) tonKey = 'heavy';
+    if (tonKey) {
+      const btn = document.querySelector(`#tonGroup .pill[data-key="${tonKey}"]`);
+      if (btn) btn.click();
+    }
+    let body = null;
+    if (/윙/.test(q)) body = '윙바디';
+    else if (/냉동|냉장/.test(q)) body = '냉장·냉동탑';
+    else if (/탑차/.test(q)) body = '일반 탑차';
+    else if (/추레라|트레일러/.test(q)) body = '추레라·트레일러';
+    else if (/덤프|크레인|특수/.test(q)) body = '덤프·특수·기타';
+    else if (/카고/.test(q)) body = '카고';
+    if (body) {
+      const bBtn = document.querySelector(`#bodyGroup .pill[data-body="${body}"]`);
+      if (bBtn) bBtn.click();
+    }
+    const ym = q.match(/(?:20)?(\d{2})\s*년/);
+    if (ym) {
+      carYearEl.value = `${ym[1]}년식`;
+      updateSummary();
+    }
+  });
+
+  carNumEl.addEventListener('input', () => {
+    detectPlateInfo(carNumEl.value);
+    updateSummary();
+  });
+
+  [carYearEl, hopePriceEl, debtStateEl, debtAmountEl, plateTransferEl].forEach(el => {
+    el.addEventListener('input', updateSummary);
+    el.addEventListener('change', updateSummary);
+  });
+
+  photoInput.addEventListener('change', (e) => {
+    const files = Array.from(e.target.files || []);
+    files.forEach(file => {
+      if (state.photos.length >= 6) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.photos.push(ev.target.result);
+        renderPhotos();
+        updateSummary();
+      };
+      reader.readAsDataURL(file);
+    });
+    photoInput.value = '';
+  });
+
+  function renderPhotos() {
+    photoGrid.innerHTML = '';
+    state.photos.forEach((src, idx) => {
+      const div = document.createElement('div');
+      div.className = 'photo-item';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '차량 사진 ' + (idx + 1);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'photo-del';
+      del.textContent = '×';
+      del.addEventListener('click', () => {
+        state.photos.splice(idx, 1);
+        renderPhotos();
+        updateSummary();
+      });
+      div.appendChild(img);
+      div.appendChild(del);
+      photoGrid.appendChild(div);
+    });
+  }
+
+  const FUEL_CONTACTS = {"경기": [["안산시 (유가보조금 담당)", "교통행정과(유가보조금)", "031-481-2183"], ["안산시 (화물허가·양도)", "교통행정과(유가보조금)", "031-481-2969"], ["시흥시 (유가보조금 담당)", "교통행정과(유가보조금)", "031-310-5147"], ["시흥시 (화물허가·양도)", "교통행정과(유가보조금)", "031-310-5144"], ["화성시 (대중교통과)", "교통행정과(유가보조금)", "031-5189-3211"], ["평택시 (대중교통과)", "교통행정과(유가보조금)", "031-8024-4864"], ["수원시 (대중교통과)", "교통행정과(유가보조금)", "031-228-2322"], ["용인시 (대중교통과)", "교통행정과(유가보조금)", "031-324-2296"], ["성남시 (대중교통과)", "교통행정과(유가보조금)", "031-729-3734"], ["부천시 (대중교통과)", "교통행정과(유가보조금)", "032-625-9404"], ["고양시 (대중교통과)", "교통행정과(유가보조금)", "031-8075-2945"], ["김포시 (유가보조금 담당)", "교통행정과(유가보조금)", "031-980-5949"], ["안양시 (대중교통과)", "교통행정과(유가보조금)", "031-8045-5649"], ["군포시 (대중교통과)", "교통행정과(유가보조금)", "031-390-0843"], ["의왕시 (대중교통과)", "교통행정과(유가보조금)", "031-345-3893"], ["광명시 (대중교통과)", "교통행정과(유가보조금)", "02-2680-2780"], ["과천시 (대중교통과)", "교통행정과(유가보조금)", "02-3677-2283"], ["안성시 (교통정책과)", "교통행정과(유가보조금)", "031-678-2805"], ["오산시 (대중교통과)", "교통행정과(유가보조금)", "031-8036-7722"], ["이천시 (대중교통과)", "교통행정과(유가보조금)", "031-644-2299"], ["광주시 (대중교통과)", "교통행정과(유가보조금)", "031-760-8784"], ["하남시 (교통정책과)", "교통행정과(유가보조금)", "031-5182-1244"], ["남양주시 (대중교통과)", "교통행정과(유가보조금)", "031-590-2427"], ["구리시 (대중교통과)", "교통행정과(유가보조금)", "031-550-2291"], ["의정부시 (대중교통과)", "교통행정과(유가보조금)", "031-828-4892"], ["파주시 (대중교통과)", "교통행정과(유가보조금)", "031-940-5891"], ["양주시 (교통과)", "교통행정과(유가보조금)", "031-8082-6604"], ["포천시 (교통행정과)", "교통행정과(유가보조금)", "031-538-3453"], ["동두천시 (대중교통과)", "교통행정과(유가보조금)", "031-860-2290"], ["여주시 (대중교통과)", "교통행정과(유가보조금)", "031-887-2239"], ["양평군 (교통과)", "교통행정과(유가보조금)", "031-770-3749"], ["가평군 (교통과)", "교통행정과(유가보조금)", "031-580-2204"], ["연천군 (교통과)", "교통행정과(유가보조금)", "031-839-2294"]], "서울": [["강남구", "자동차민원과(유가보조금)", "02-3423-6473"], ["강동구", "교통행정과", "02-3425-5077"], ["강북구", "교통행정과", "02-901-5915"], ["강서구", "교통행정과", "02-2600-4135"], ["관악구", "교통행정과", "02-879-6853"], ["광진구", "교통행정과", "02-450-7947"], ["구로구", "교통행정과(화물담당)", "02-860-3204"], ["금천구", "교통행정과", "02-2627-1713"], ["노원구", "교통행정과", "02-2116-4041"], ["도봉구", "교통행정과", "02-2091-4154"], ["동대문구", "교통행정과", "02-2127-4861"], ["동작구", "교통행정과", "02-820-9107"], ["마포구", "교통행정과", "02-3153-9603"], ["서대문구", "교통행정과(화물·유가보조금)", "02-330-1467"], ["서초구", "교통행정과", "02-2155-7180"], ["성동구", "교통행정과", "02-2286-5681"], ["성북구", "교통행정과", "02-2241-3407"], ["송파구", "도시교통과", "02-2147-3149"], ["양천구", "교통과(화물유가보조금)", "02-2620-3691"], ["영등포구", "교통행정과", "02-2670-4236"], ["용산구", "교통행정과", "02-2199-7756"], ["은평구", "교통행정과", "02-351-7756"], ["종로구", "교통행정과", "02-2148-3266"], ["중구", "교통행정과", "02-3396-6203"], ["중랑구", "교통행정과", "02-2094-2574"], ["서울시", "물류정책과(유가보조금 지급)", "02-2133-4086"]], "부산": [["강서구", "교통행정과", "051-970-4894"], ["금정구", "교통행정과", "051-519-4575"], ["기장군", "교통행정과", "051-709-4552"], ["남구", "교통행정과", "051-607-4491"], ["동구", "교통행정과", "051-440-4546"], ["동래구", "교통과", "051-550-4546"], ["부산진구", "교통행정과(화물·유가보조금)", "051-605-4841"], ["북구", "교통행정과(사업용화물·유가보조)", "051-309-4511"], ["사상구", "교통행정과", "051-310-4567"], ["사하구", "교통행정과", "051-220-4652"], ["서구", "교통행정과", "051-240-4526"], ["수영구", "교통행정과", "051-610-4566"], ["연제구", "교통행정과", "051-665-4466"], ["영도구", "교통행정과", "051-419-4542"], ["중구", "교통행정과", "051-600-4586"], ["해운대구", "교통행정과(사업용화물·유가보조금)", "051-749-4655"]], "대구": [["중구", "교통과", "053-661-3017"], ["동구", "교통과(유가보조금)", "053-662-3044"], ["서구", "교통과(유가보조금)", "053-663-3045"], ["남구", "교통과", "053-664-3032"], ["북구", "교통과(유가보조금)", "053-665-3042"], ["수성구", "교통과(유가보조금)", "053-666-3012"], ["달서구", "교통과(유가보조금)", "053-667-2622"], ["달성군", "교통행정과(화물 유가보조금)", "053-668-3262"], ["군위군", "건설교통과", "054-380-6255"]], "인천": [["강화군", "도로교통과(교통행정)", "032-930-3083"], ["옹진군", "도서교통과(화물·유가보조금)", "032-899-2584"], ["제물포구", "교통과", "032-745-3150"], ["영종구", "대중교통과(운수행정)", "032-760-6840"], ["미추홀구", "자동차관리과(화물유가보조금)", "032-880-4522"], ["연수구", "교통행정과(화물유가보조금)", "032-749-8747"], ["남동구", "자동차관리과(화물유가보조금)", "032-453-2915"], ["부평구", "교통행정과(화물유가보조금)", "032-509-6755"], ["계양구", "교통민원과(화물·유가보조금 문의)", "032-450-6800"], ["서해구", "차량민원과(화물자동차 유가보조금)", "032-560-4868"], ["검단구", "자동차관리과(화물·택시 유가보조금)", "032-726-6815"], ["인천시", "물류정책과(유가보조금)", "032-440-3834"]], "대전": [["동구", "교통정책과(화물자동차 유가보조금)", "042-251-4918"], ["중구", "교통행정과(화물자동차 유가보조금)", "042-606-6874"], ["서구", "교통과", "042-288-4013"], ["유성구", "교통정책과(화물 담당)", "042-611-2958"], ["대덕구", "교통과(화물 담당)", "042-608-5273"], ["대전시", "운송주차과(화물 유가보조금)", "042-270-5834"]], "울산": [["중구", "교통과", "052-290-3981"], ["남구", "교통행정과", "052-226-5920"], ["동구", "교통행정과", "052-209-3711"], ["북구", "교통행정과(유가보조금 담당)", "052-241-7973"], ["울주군", "교통정책과", "052-229-7401"], ["울산시", "교통기획과(유가보조금 052-229-4296)", "052-229-4281"]], "세종": [["세종시", "교통정책과", "044-300-5553"]], "강원": [["춘천시", "교통과", "033-250-3540"], ["원주시", "대중교통과", "033-737-3523"], ["강릉시", "교통과", "033-640-5391"], ["동해시", "교통과", "033-530-2514"], ["태백시", "교통과", "033-550-3109"], ["속초시", "교통과", "033-639-2360"], ["삼척시", "교통과", "033-570-3938"], ["홍천군", "도시교통과", "033-430-2978"], ["횡성군", "도시교통과", "033-340-2648"], ["영월군", "안전교통과", "033-370-2478"], ["평창군", "안전교통과", "033-330-2356"], ["정선군", "교통관리사업소", "033-560-2465"], ["철원군", "안전총괄과", "033-450-4293"], ["화천군", "지역경제과", "033-440-2246"], ["양구군", "도시교통과", "033-480-7443"], ["인제군", "안전교통과", "033-460-2167"], ["고성군", "안전교통과", "033-680-3749"], ["양양군", "안전교통과", "033-670-2135"]], "충북": [["청주시", "대중교통과(화물운수팀)", "043-201-2882"], ["충주시", "교통정책과(유가보조금)", "043-850-6324"], ["제천시", "교통과(유가보조금)", "043-641-6335"], ["보은군", "민원과 교통팀(유가보조금)", "043-540-3095"], ["옥천군", "도시교통과", "043-730-3553"], ["영동군", "건설교통과(유가보조금)", "043-740-3514"], ["증평군", "건설교통과(화물 유가보조금)", "043-835-3844"], ["진천군", "건설교통과(화물자동차)", "043-539-3723"], ["괴산군", "건설교통과(유가보조금)", "043-830-3564"], ["음성군", "건설교통과(화물 유가보조금)", "043-871-3887"], ["단양군", "민원과 교통팀(화물자동차)", "043-420-2496"]], "충남": [["천안시", "대중교통과(용달)", "041-521-5637"], ["공주시", "교통과", "041-840-7755"], ["보령시", "교통과", "041-930-3962"], ["아산시", "대중교통과", "041-540-2366"], ["서산시", "교통과", "041-660-2732"], ["논산시", "교통과", "041-746-6287"], ["계룡시", "건설교통실", "042-840-2562"], ["당진시", "교통과", "041-350-4526"], ["금산군", "건설교통과", "041-750-2734"], ["부여군", "경제교통과", "041-830-2278"], ["서천군", "경제진흥과", "041-950-4127"], ["청양군", "사회적경제과", "041-940-2424"], ["홍성군", "교통과", "041-630-1483"], ["예산군", "건설교통과", "041-339-7694"], ["태안군", "도시교통과", "041-670-2723"], ["충남도", "교통정책과(유가보조금)", "041-635-4566"]], "전북": [["전주시", "교통정책과", "063-281-2972"], ["군산시", "교통행정과(유가보조금)", "063-454-4324"], ["익산시", "교통행정과", "063-859-5564"], ["정읍시", "교통과", "063-539-5913"], ["남원시", "교통과", "063-620-6563"], ["김제시", "교통행정과", "063-540-3802"], ["완주군", "도로교통과", "063-290-2837"], ["진안군", "건설교통과", "063-430-2355"], ["무주군", "건설교통과", "063-320-2364"], ["장수군", "건설교통과", "063-350-2569"], ["임실군", "건설교통과", "063-640-2603"], ["순창군", "경제교통과", "063-650-1328"], ["고창군", "도시디자인과", "063-560-2572"], ["부안군", "건설교통과", "063-580-4539"]], "광주": [["동구", "보행교통정책과", "062-608-3242"], ["서구", "교통행정과(화물자동차 운송사업)", "062-360-7804"], ["남구", "교통행정과", "062-607-4213"], ["북구", "교통행정과(운수관리팀)", "062-410-8919"], ["광산구", "교통행정과(화물 행정처분·유가보조금)", "062-960-8668"]], "전남": [["목포시", "교통행정과", "061-270-8418"], ["여수시", "교통과", "061-659-4133"], ["순천시", "교통관리과", "061-749-5912"], ["나주시", "교통행정과", "061-339-8835"], ["광양시", "교통과", "061-797-3367"], ["담양군", "경제교통과", "061-380-3056"], ["곡성군", "민원실", "061-360-2673"], ["구례군", "안전교통과", "061-780-2366"], ["고흥군", "경제산업과", "061-830-5396"], ["보성군", "경제교통과", "061-850-5514"], ["화순군", "건설교통실", "061-379-3816"], ["장흥군", "재난안전과", "061-860-6202"], ["강진군", "안전재난교통과", "061-430-3943"], ["해남군", "안전교통과", "061-530-5368"], ["영암군", "건설교통과", "061-470-2366"], ["무안군", "교통행정과", "061-450-5678"], ["함평군", "건설교통과", "061-320-1754"], ["영광군", "건설교통과", "061-350-5339"], ["장성군", "교통에너지과", "061-390-7373"], ["완도군", "경제교통과", "061-550-5586"], ["진도군", "안전생활지원과", "061-540-3494"], ["신안군", "교통지원과", "061-240-8168"]], "경북": [["포항시", "대중교통과", "054-270-3673"], ["경주시", "교통행정과(유가보조금)", "054-779-6526"], ["김천시", "교통행정과", "054-420-6688"], ["안동시", "교통행정과", "054-840-5420"], ["구미시", "대중교통과", "054-480-2915"], ["영주시", "교통행정과", "054-639-6824"], ["영천시", "교통행정과", "054-330-6255"], ["상주시", "교통에너지과", "054-537-7376"], ["문경시", "교통행정과", "054-550-6859"], ["경산시", "교통행정과", "054-810-5233"], ["의성군", "민원과", "054-830-6252"], ["청송군", "안전정책과", "054-870-6253"], ["영양군", "농촌경제과", "054-680-6187"], ["영덕군", "도시디자인과", "054-730-6256"], ["청도군", "미래혁신도시과", "054-370-2252"], ["고령군", "지역경제실", "054-950-6597"], ["성주군", "경제교통과", "054-930-6254"], ["칠곡군", "교통행정과", "054-979-6563"], ["예천군", "건설교통과", "054-650-6251"], ["봉화군", "건설교통과", "054-679-6292"], ["울진군", "경제교통과", "054-789-6392"], ["울릉군", "경제교통정책실", "054-790-6257"], ["경북도", "교통정책과", "054-880-2667"]], "경남": [["창원시", "대중교통과(화물유가보조금)", "055-225-3784"], ["진주시", "교통행정과", "055-749-8734"], ["통영시", "교통과", "055-650-5313"], ["사천시", "교통행정과", "055-831-3360"], ["김해시", "교통혁신과", "055-330-6576"], ["밀양시", "교통행정과", "055-359-5468"], ["거제시", "교통과", "055-639-4566"], ["양산시", "교통과", "055-392-3783"], ["의령군", "건설교통과", "055-570-3643"], ["함안군", "건설교통과", "055-580-2623"], ["창녕군", "건설교통과", "055-530-1726"], ["고성군", "도시교통과", "055-670-2335"], ["남해군", "건설교통과", "055-860-3455"], ["하동군", "안전교통과", "055-880-7234"], ["산청군", "건설교통과", "055-970-6752"], ["함양군", "건설교통과", "055-960-6355"], ["거창군", "건설교통과", "055-940-3382"], ["합천군", "건설교통과", "055-930-3466"], ["경남도", "교통정책과", "055-211-4144"]], "제주": [["제주시", "교통행정과", "064-728-3211"], ["서귀포시", "교통행정과", "064-760-3131"], ["제주도", "교통정책과(화물)", "064-710-2465"]]};
+  const sidoSelectEl = document.getElementById('sidoSelect');
+  const sigunguSelectEl = document.getElementById('sigunguSelect');
+  const regionTelBtnEl = document.getElementById('regionTelBtn');
+  const regionDescEl = document.getElementById('regionDesc');
+  function updateFuelContact() {
+    const sido = sidoSelectEl.value;
+    const idx = Number(sigunguSelectEl.value || 0);
+    const item = (FUEL_CONTACTS[sido] || [])[idx];
+    if (!item) return;
+    const [sigungu, dept, tel] = item;
+    regionTelBtnEl.href = 'tel:' + tel;
+    regionTelBtnEl.textContent = `📞 담당 부서 전화 (${tel})`;
+    regionDescEl.innerHTML = `${sido} ${sigungu} · ${dept} · <a href="https://www.truckcard.kr" style="color:#93C5FD;">truckcard.kr</a>`;
+  }
+  function fillSigungu() {
+    const sido = sidoSelectEl.value;
+    sigunguSelectEl.innerHTML = '';
+    (FUEL_CONTACTS[sido] || []).forEach((item, i) => {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = item[0];
+      sigunguSelectEl.appendChild(opt);
+    });
+    updateFuelContact();
+  }
+  if (sidoSelectEl && sigunguSelectEl) {
+    Object.keys(FUEL_CONTACTS).forEach(sido => {
+      const opt = document.createElement('option');
+      opt.value = sido;
+      opt.textContent = `${sido} (${FUEL_CONTACTS[sido].length})`;
+      sidoSelectEl.appendChild(opt);
+    });
+    sidoSelectEl.addEventListener('change', fillSigungu);
+    sigunguSelectEl.addEventListener('change', updateFuelContact);
+    fillSigungu();
+  }
+
+  updateSummary();
+
+
+</script>
+</body>
+</html>
