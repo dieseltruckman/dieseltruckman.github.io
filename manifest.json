@@ -1,0 +1,27 @@
+{
+  "name": "디젤트럭유대리 · 내 트럭 사고팔기",
+  "short_name": "디젤트럭유대리",
+  "description": "화물차 매매 · 영업용 넘버 시세 · 전국 정비·타이어 166곳 안내 | 상담 010-9379-9982",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F5F8",
+  "theme_color": "#0B1B36",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

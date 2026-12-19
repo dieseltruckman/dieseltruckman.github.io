@@ -19,7 +19,14 @@
 <meta name="twitter:description" content="화물차 매매 · 영업용 넘버 시세 · 원부 무료조회 · 전국 240곳 유가보조금 직통안내 | 상담 010-9379-9982" />
 <meta name="twitter:image" content="https://dieseltruckman.github.io/og-cover.png" />
 <link rel="icon" type="image/png" href="/icon.png" />
-<link rel="apple-touch-icon" href="/icon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icon.png" />
+<link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0B1B36" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="디젤트럭유대리" />
 <title>내 트럭 사고팔기 · 넘버 시세 | 디젤트럭유대리</title>
 <style>
   :root {
@@ -774,6 +781,55 @@
     font-weight: 700;
     line-height: 1.6;
   }
+  /* PWA 앱 설치 안내 배너 */
+  .pwa-install {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(11, 27, 54, 0.97);
+    color: #fff;
+    box-shadow: 0 -6px 20px rgba(11, 27, 54, 0.25);
+  }
+  .pwa-install.show { display: flex; }
+  .pwa-install-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: #CBD5E1;
+    line-height: 1.35;
+  }
+  .pwa-install-text b {
+    display: block;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .pwa-install-btn {
+    border: 0;
+    border-radius: 10px;
+    background: #F59E0B;
+    color: #0B1B36;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pwa-install-close {
+    border: 0;
+    background: transparent;
+    color: #94A3B8;
+    font-size: 18px;
+    padding: 4px 6px;
+    cursor: pointer;
+    line-height: 1;
+  }
 
 </style>
 </head>
@@ -1064,6 +1120,13 @@
     </div>
     <div class="foot-note">디젤트럭유대리 · 전국 정비·타이어·출장빵구 166곳 안내</div>
   </div><!-- /tab-repair -->
+</div>
+
+<!-- PWA 앱 설치 안내 배너 (설치 가능할 때만 노출, 이미 앱으로 열면 숨김) -->
+<div class="pwa-install" id="pwaInstallBar" role="dialog" aria-label="앱으로 설치">
+  <div class="pwa-install-text"><b>📲 앱으로 설치하기</b>홈 화면에 추가하면 앱처럼 열려요</div>
+  <button type="button" class="pwa-install-btn" id="pwaInstallBtn">앱으로 설치</button>
+  <button type="button" class="pwa-install-close" id="pwaInstallClose" aria-label="닫기">✕</button>
 </div>
 <script>
   const SALE_PRICES = {
@@ -1623,6 +1686,46 @@
   renderRepairList();
   renderQuickList();
   if (location.hash === '#repair') setTopTab('repair', false);
+
+  // PWA: Service Worker 등록 + 앱 설치 안내
+  (function () {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+      });
+    }
+    var bar = document.getElementById('pwaInstallBar');
+    var installBtn = document.getElementById('pwaInstallBtn');
+    var closeBtn = document.getElementById('pwaInstallClose');
+    if (!bar || !installBtn || !closeBtn) return;
+    var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    if (isStandalone) { bar.classList.remove('show'); return; }
+    var deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      var dismissed = false;
+      try { dismissed = localStorage.getItem('dt_pwa_install_dismissed') === '1'; } catch (err) {}
+      if (!dismissed) bar.classList.add('show');
+    });
+    installBtn.addEventListener('click', function () {
+      if (!deferredPrompt) { bar.classList.remove('show'); return; }
+      var promptEvent = deferredPrompt;
+      deferredPrompt = null;
+      bar.classList.remove('show');
+      promptEvent.prompt();
+      if (promptEvent.userChoice && promptEvent.userChoice.then) {
+        promptEvent.userChoice.then(function () {}).catch(function () {});
+      }
+    });
+    closeBtn.addEventListener('click', function () {
+      bar.classList.remove('show');
+      try { localStorage.setItem('dt_pwa_install_dismissed', '1'); } catch (err) {}
+    });
+    window.addEventListener('appinstalled', function () {
+      bar.classList.remove('show');
+    });
+  })();
 
 </script>
 </body>
