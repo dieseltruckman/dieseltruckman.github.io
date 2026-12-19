@@ -22,7 +22,8 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; })
+        // 이 사이트(dt-yudaeli-*) 캐시만 정리 — 같은 도메인의 /ds-pro/ 등 다른 앱 캐시(dspro-cache-*)는 건드리지 않는다
+        return Promise.all(keys.filter(function (k) { return k.indexOf('dt-yudaeli-') === 0 && k !== CACHE_NAME; })
           .map(function (k) { return caches.delete(k); }));
       })
       .then(function () { return self.clients.claim(); })
