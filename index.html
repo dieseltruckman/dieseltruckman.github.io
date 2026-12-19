@@ -931,6 +931,9 @@
   .lb-region { background: #0EA5E9; color: #052033; }
   .lb-cat { position: absolute; top: 8px; right: 8px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(11, 27, 54, 0.82); color: #FCD34D; }
   .lc-body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .lc-topline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .lc-plate { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; background: #FCD34D; border: 1.5px solid #0B1B36; color: #0B1B36; font-size: 13.5px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.35; white-space: nowrap; }
+  .lc-plate-na { background: var(--surface-2); border-color: var(--line); color: var(--muted); font-size: 11px; font-weight: 800; }
   .lc-kind { font-size: 11.5px; font-weight: 800; color: #B45309; }
   .lc-title { margin: 0; font-size: 15px; font-weight: 900; color: var(--ink); line-height: 1.3; word-break: keep-all; }
   .lc-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 2px 0 2px; padding: 0; font-size: 12px; color: #475569; font-weight: 700; }
@@ -957,6 +960,8 @@
   .dt-modal-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 999px; border: none; background: rgba(11, 27, 54, 0.78); color: #fff; font-size: 18px; font-weight: 900; cursor: pointer; z-index: 2; }
   .dt-modal-body { padding: 14px 16px 18px; }
   .dt-modal-kind { font-size: 12px; font-weight: 800; color: #B45309; }
+  .dt-modal-plate { display: inline-flex; align-items: center; margin: 4px 0 2px; padding: 2px 10px; border-radius: 7px; background: #FCD34D; border: 1.5px solid #0B1B36; color: #0B1B36; font-size: 15px; font-weight: 900; letter-spacing: 0.03em; }
+  .dt-modal-plate.lc-plate-na { background: var(--surface-2); border-color: var(--line); color: var(--muted); font-size: 11.5px; }
   .dt-modal-title { margin: 2px 0 4px; font-size: 18px; font-weight: 900; color: var(--ink); line-height: 1.32; word-break: keep-all; }
   .dt-modal-price { font-size: 24px; font-weight: 900; color: #DC2626; margin: 4px 0 10px; letter-spacing: -0.02em; }
   .dt-modal-sec { margin-top: 12px; }
@@ -1088,7 +1093,7 @@
       <div class="cat-title"><span>📍 지역 · 🚛 차종 필터</span><span class="listing-updated" id="listingUpdated"></span></div>
       <div class="cat-chips" id="regionChips" role="tablist" aria-label="지역 필터"></div>
       <div class="cat-chips" id="catChips" role="tablist" aria-label="차종 필터"></div>
-      <input type="search" id="listingSearch" class="listing-search" placeholder="🔍 차종·연식·가격 검색 (예: 안산 윙바디 2023)" autocomplete="off" aria-label="매물 검색">
+      <input type="search" id="listingSearch" class="listing-search" placeholder="🔍 차종·연식·차량번호 검색 (예: 82고5870, 안산 윙바디 2023)" autocomplete="off" aria-label="매물 검색">
     </div>
 
     <div class="section-head"><h2>⭐ 안산·화성 매물</h2><span class="section-sub" id="listingCountLabel">불러오는 중…</span></div>
@@ -1105,6 +1110,7 @@
         <img class="dt-modal-img" id="dtModalImg" src="" alt="">
         <div class="dt-modal-body">
           <div class="dt-modal-kind" id="dtModalKind"></div>
+          <div class="dt-modal-plate" id="dtModalPlate" style="display:none;"></div>
           <h3 class="dt-modal-title" id="dtModalTitle"></h3>
           <div class="dt-modal-price" id="dtModalPrice"></div>
           <div class="dt-modal-sec">
@@ -1415,7 +1421,7 @@
 
 <!-- LISTINGS_JSON_START -->
 <script id="listings-data" type="application/json">
-{"brand":"디젤트럭유대리","contact":"010-9379-9982","contact_tel":"01093799982","kakao_url":"https://pf.kakao.com/_ADCDX/chat","source":"https://www.dstruck.net/","updated_at":"2026-12-19T19:52:38+09:00","updated_label":"2026.12.19 19:52","counts":{"total":3277,"region":3253,"top":167,"ansan":1673,"hwaseong":1413,"new":24},"categories":[{"name":"전체","icon":"🚛"},{"name":"카고","icon":"🚚"},{"name":"윙바디","icon":"📦"},{"name":"냉동탑","icon":"❄️"},{"name":"내장탑","icon":"🧊"},{"name":"익스탑","icon":"🛠️"},{"name":"집게차","icon":"🦾"},{"name":"크레인","icon":"🏗️"},{"name":"덤프","icon":"⛰️"},{"name":"특장","icon":"⚙️"},{"name":"소형화물","icon":"🚐"}],"regions":[{"name":"전체","icon":"📍"},{"name":"경기 안산","icon":"🏙️"},{"name":"경기 화성","icon":"🏭"}],"items":[{"section":"top","kind":"집게차 3.5톤","title":"현대 올 뉴마이티 집게차 3.5톤","year":"2026년형","mileage":"5,000km","ton":"3.5톤","price":"9,950만원","location":"경기 화성","cats":["집게차"],"image":"listings_img/real_7122338.jpg","fuel":"경유","gear":"오토","color":"흰색","perf":"성능있음 26.05.28","note":"완전 신차급 * 광림594 * 오토미션 * 자동덮개"},{"section":"top","kind":"윙바디 3.5톤","title":"현대 올 뉴마이티 윙바디 3.5톤 냉장","year":"2025년형","mileage":"128,706km","ton":"3.5톤","price":"8,450만원","location":"경기 화성","cats":["윙바디","냉동탑"],"image":"listings_img/real_7167356.jpg","fuel":"경유","gear":"수동","color":"흰색","accident":"무사고","perf":"성능있음 26.09.03","note":"3.5톤광폭냉장원바디[10장/조르다/투냉/풀에어브레이크] * 길이 5900 폭 2300 높이 2180 * 후방카메라 * 신조차 * 부가세별도"},{"section":"top","kind":"냉동탑 3.5톤","title":"타타대우 더쎈 냉동탑차 3.5톤","year":"2025년형","mileage":"135,386km","ton":"3.5톤","price":"8,450만원","location":"경기 화성","cats":["냉동탑"],"image":"listings_img/real_7123049.jpg","fuel":"경유","gear":"오토","color":"흰색","accident":"무사고","perf":"성능있음 26.08.10","note":"4.4톤 냉동탑차[덱센/10장/조르다/투냉(4구/2구)/히팅기] * ZF오토/186마력/에어브레이크/후방카메라 * 길이 6400 폭 2300 높이 2200 * 법인신조차"},{"section":"top","kind":"윙바디 3.5톤","title":"현대 올 뉴마이티 윙바디 3.5톤","year":"2024년형","mileage":"43,150km","ton":"3.5톤","price":"7,550만원","location":"경기 화성","cats":["윙바디"],"image":"listings_img/real_7431529.jpg","fuel":"경유","gear":"오토","color":"흰색","accident":"무사고","perf":"성능있음"},{"section":"top","kind":"냉동탑 3.5톤","title":"현대 올 뉴마이티 냉동탑차 3.5톤","year":"2024년형","mileage":"172,689km","ton":"3.5톤","price":"8,450만원","location":"경기 화성","cats":["냉동탑"],"image":"listings_img/real_7122319.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.12.09","note":"#ZF오토밋션 #에어브레이크 #파렛트10장 #조르다 스케이트포함 #엔진밋션 굿!!"},{"section":"top","kind":"냉동탑 3.5톤","title":"현대 올 뉴마이티 냉동탑차 3.5톤","year":"2024년형","mileage":"284,281km","ton":"3.5톤","price":"7,250만원","location":"경기 화성","cats":["냉동탑"],"image":"listings_img/real_7359936.jpg","fuel":"경유","gear":"수동","color":"흰색","accident":"무사고","perf":"성능있음 26.12.01"},{"section":"top","kind":"크레인 5톤","title":"현대 파비스 카고크레인 5톤","year":"2023년형","mileage":"2,256km","ton":"5톤","price":"8,400만원","location":"경기 화성","cats":["크레인"],"image":"listings_img/real_7171077.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.09.07"},{"section":"top","kind":"덤프 3.5톤","title":"현대 올 뉴마이티 덤프 3.5톤","year":"2023년형","mileage":"7,802km","ton":"3.5톤","price":"5,350만원","location":"경기 화성","cats":["덤프"],"image":"listings_img/real_7339169.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.11.26"},{"section":"top","kind":"카고 2.5톤","title":"현대 올 뉴마이티 2.5톤 슈퍼캡 장축저상","year":"2023년형","mileage":"24,491km","ton":"2.5톤","price":"4,850만원","location":"경기 화성","cats":["카고"],"image":"listings_img/real_7122383.jpg","fuel":"경유","gear":"수동","color":"흰색","accident":"무사고","perf":"성능있음 26.12.08","note":"◈올뉴마이티 2.5톤카고트럭 ◈오토미션 오토미션 ◈저상타입 / 슈퍼캡 ◈적재함바닥+날개[치마]보강 중량구변완료 ◈법인신조차"},{"section":"top","kind":"특장 3.5톤","title":"현대 올 뉴마이티 암롤/롤온 3.5톤","year":"2023년형","mileage":"24,962km","ton":"3.5톤","price":"6,950만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7404815.jpg","fuel":"경유","gear":"수동","color":"흰색","accident":"무사고","perf":"성능있음 26.12.01"},{"section":"top","kind":"특장 5톤","title":"현대 파비스 5.5톤 프레스티지 장축","year":"2023년형","mileage":"41,130km","ton":"5톤","price":"8,350만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7339448.jpg","fuel":"경유","gear":"수동","color":"회색","perf":"성능있음 26.11.12"},{"section":"top","kind":"특장 3.5톤","title":"타타대우 더쎈 4톤 3.5톤","year":"2023년형","mileage":"92,066km","ton":"3.5톤","price":"4,350만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7182781.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.09.17"},{"section":"top","kind":"윙바디 3.5톤","title":"타타대우 더쎈 윙바디 3.5톤","year":"2023년형","mileage":"182,633km","ton":"3.5톤","price":"7,550만원","location":"경기 화성","cats":["윙바디"],"image":"listings_img/real_7122365.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.06.01","note":"냉장원바디[더센/펜타] * 길이 6900 폭 2300 높이 2300[12장] * ZF오토/226마력/에어브레이크 * 신조차 * 부가세별도"},{"section":"top","kind":"냉동탑 3.5톤","title":"타타대우 더쎈 4톤 3.5톤","year":"2023년형","mileage":"188,415km","ton":"3.5톤","price":"7,350만원","location":"경기 화성","cats":["냉동탑"],"image":"listings_img/real_7122268.jpg","fuel":"경유","gear":"수동","color":"회색","accident":"무사고","perf":"성능있음 26.12.08","note":"오토 에어브레이크 냉동탑 10장 조르다 투냉동탑차~"},{"section":"top","kind":"집게차 5톤","title":"한국쓰리축 특장 크레인집게차 5톤","year":"2023년형","mileage":"197,627km","ton":"5톤","price":"11,800만원","location":"경기 화성","cats":["집게차","크레인","특장"],"image":"listings_img/real_7374619.jpg","fuel":"경유","gear":"오토","color":"흰색","accident":"무사고","perf":"성능있음 26.12.01","note":"1.3톤크레인집게차[히아브 13500XG/8.3m/인증차/ZF 12단 오토/300마력] * 일체형 방통 * 자동덮개교환"},{"section":"top","kind":"크레인","title":"현대 파비스 카고크레인","year":"2023년형","mileage":"6,450km","ton":"","price":"가격 문의","location":"경기 화성","cats":["크레인"],"image":"listings_img/type_crane.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.12.01"},{"section":"top","kind":"특장 3.5톤","title":"타타대우 더쎈 4톤 3.5톤","year":"2022년형","mileage":"11,580km","ton":"3.5톤","price":"5,250만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7165585.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.09.07"},{"section":"top","kind":"크레인 5톤","title":"현대 파비스 카고크레인 5톤","year":"2022년형","mileage":"12,852km","ton":"5톤","price":"9,950만원","location":"경기 화성","cats":["크레인"],"image":"listings_img/real_7122620.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.08.10"},{"section":"top","kind":"카고 9.5톤","title":"만트럭 중형카고 TGM 290 LX 9.5톤","year":"2022년형","mileage":"53,355km","ton":"9.5톤","price":"8,750만원","location":"경기 화성","cats":["카고"],"image":"listings_img/real_7122406.jpg","fuel":"경유","gear":"오토","color":"회색","accident":"무사고","perf":"성능있음 26.04.30","note":"만트럭 TGM 9.5톤[한국상용] * 오토/290마력 * 길이 7m50 폭 2m50 * 파워게이트 * 에어서스/쓰리축/후축 * 적재함 철판/갈빗대 보강 * 냉장고/4"},{"section":"top","kind":"카고 3.5톤","title":"타타대우 더쎈 4톤 장축 슬리퍼 3.5톤","year":"2022년형","mileage":"92,178km","ton":"3.5톤","price":"4,250만원","location":"경기 화성","cats":["카고"],"image":"listings_img/real_7215248.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.10.07"},{"section":"top","kind":"익스탑 2.5톤","title":"현대 올 뉴마이티 2.5톤 슈퍼캡 장축저상","year":"2022년형","mileage":"212,787km","ton":"2.5톤","price":"4,550만원","location":"경기 화성","cats":["익스탑"],"image":"listings_img/real_7442577.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음"},{"section":"top","kind":"특장 3.5톤","title":"현대 올 뉴마이티 3.5톤 슈퍼캡 장축고상","year":"2022년형","mileage":"250,326km","ton":"3.5톤","price":"3,700만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7339762.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.12.01"},{"section":"top","kind":"윙바디 5톤","title":"타타대우 프리마 윙바디 9.5톤","year":"2022년형","mileage":"414,153km","ton":"5톤","price":"7,350만원","location":"경기 화성","cats":["윙바디"],"image":"listings_img/real_7123061.jpg","fuel":"경유","gear":"수동","color":"청색","perf":"성능있음 26.08.10","note":"9.5톤/내경제원[9500/2600/2400]/320마력"},{"section":"top","kind":"크레인 5톤","title":"현대 파비스 카고크레인 5톤","year":"2021년형","mileage":"3,709km","ton":"5톤","price":"10,100만원","location":"경기 화성","cats":["크레인"],"image":"listings_img/real_7122301.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.06.11","note":"신차급 광림1256 G2, S/D 중축"}],"bootstrap":true,"total_items":3277}
+{"brand":"디젤트럭유대리","contact":"010-9379-9982","contact_tel":"01093799982","kakao_url":"https://pf.kakao.com/_ADCDX/chat","source":"https://www.dstruck.net/","updated_at":"2026-12-19T20:25:31+09:00","updated_label":"2026.12.19 20:25","counts":{"total":3277,"region":3253,"top":167,"ansan":1673,"hwaseong":1413,"new":24},"categories":[{"name":"전체","icon":"🚛"},{"name":"카고","icon":"🚚"},{"name":"윙바디","icon":"📦"},{"name":"냉동탑","icon":"❄️"},{"name":"내장탑","icon":"🧊"},{"name":"익스탑","icon":"🛠️"},{"name":"집게차","icon":"🦾"},{"name":"크레인","icon":"🏗️"},{"name":"덤프","icon":"⛰️"},{"name":"특장","icon":"⚙️"},{"name":"소형화물","icon":"🚐"}],"regions":[{"name":"전체","icon":"📍"},{"name":"경기 안산","icon":"🏙️"},{"name":"경기 화성","icon":"🏭"}],"items":[{"section":"top","plate":"800오4477","kind":"집게차 3.5톤","title":"현대 올 뉴마이티 집게차 3.5톤","year":"2026년형","mileage":"5,000km","ton":"3.5톤","price":"9,950만원","location":"경기 화성","cats":["집게차"],"image":"listings_img/real_7122338.jpg","fuel":"경유","gear":"오토","color":"흰색","perf":"성능있음 26.05.28","payload":"3.5톤","note":"완전 신차급 * 광림594 * 오토미션 * 자동덮개"},{"section":"top","plate":"863주8864","kind":"윙바디 3.5톤","title":"현대 올 뉴마이티 윙바디 3.5톤 냉장","year":"2025년형","mileage":"128,706km","ton":"3.5톤","price":"8,450만원","location":"경기 화성","cats":["윙바디","냉동탑"],"image":"listings_img/real_7167356.jpg","fuel":"경유","gear":"수동","color":"흰색","accident":"무사고","perf":"성능있음 26.09.03","dim":{"len":5900,"w":2300,"h":2180},"pallets":10,"body_origin":"정품","payload":"3.5톤","note":"3.5톤광폭냉장원바디[10장/조르다/투냉/풀에어브레이크] * 길이 5900 폭 2300 높이 2180 * 후방카메라 * 신조차 * 부가세별도"},{"section":"top","plate":"97다3812","kind":"냉동탑 3.5톤","title":"타타대우 더쎈 냉동탑차 3.5톤","year":"2025년형","mileage":"135,386km","ton":"3.5톤","price":"8,450만원","location":"경기 화성","cats":["냉동탑"],"image":"listings_img/real_7123049.jpg","fuel":"경유","gear":"오토","color":"흰색","accident":"무사고","perf":"성능있음 26.08.10","dim":{"len":6400,"w":2300,"h":2200},"pallets":10,"hp":186,"payload":"3.5톤","note":"4.4톤 냉동탑차[덱센/10장/조르다/투냉(4구/2구)/히팅기] * ZF오토/186마력/에어브레이크/후방카메라 * 길이 6400 폭 2300 높이 2200 * 법인신조차"},{"section":"top","plate":"811누5685","kind":"윙바디 3.5톤","title":"현대 올 뉴마이티 윙바디 3.5톤","year":"2024년형","mileage":"43,150km","ton":"3.5톤","price":"7,550만원","location":"경기 화성","cats":["윙바디"],"image":"listings_img/real_7431529.jpg","fuel":"경유","gear":"오토","color":"흰색","accident":"무사고","perf":"성능있음","payload":"3.5톤"},{"section":"top","plate":"806수5588","kind":"냉동탑 3.5톤","title":"현대 올 뉴마이티 냉동탑차 3.5톤","year":"2024년형","mileage":"172,689km","ton":"3.5톤","price":"8,450만원","location":"경기 화성","cats":["냉동탑"],"image":"listings_img/real_7122319.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.12.09","pallets":10,"payload":"3.5톤","note":"#ZF오토밋션 #에어브레이크 #파렛트10장 #조르다 스케이트포함 #엔진밋션 굿!!"},{"section":"top","plate":"891주7878","kind":"냉동탑 3.5톤","title":"현대 올 뉴마이티 냉동탑차 3.5톤","year":"2024년형","mileage":"284,281km","ton":"3.5톤","price":"7,250만원","location":"경기 화성","cats":["냉동탑"],"image":"listings_img/real_7359936.jpg","fuel":"경유","gear":"수동","color":"흰색","accident":"무사고","perf":"성능있음 26.12.01","payload":"3.5톤"},{"section":"top","plate":"84가1969","kind":"크레인 5톤","title":"현대 파비스 카고크레인 5톤","year":"2023년형","mileage":"2,256km","ton":"5톤","price":"8,400만원","location":"경기 화성","cats":["크레인"],"image":"listings_img/real_7171077.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.09.07","payload":"5톤"},{"section":"top","plate":"802루7129","kind":"덤프 3.5톤","title":"현대 올 뉴마이티 덤프 3.5톤","year":"2023년형","mileage":"7,802km","ton":"3.5톤","price":"5,350만원","location":"경기 화성","cats":["덤프"],"image":"listings_img/real_7339169.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.11.26","payload":"3.5톤"},{"section":"top","plate":"845보8274","kind":"카고 2.5톤","title":"현대 올 뉴마이티 2.5톤 슈퍼캡 장축저상","year":"2023년형","mileage":"24,491km","ton":"2.5톤","price":"4,850만원","location":"경기 화성","cats":["카고"],"image":"listings_img/real_7122383.jpg","fuel":"경유","gear":"수동","color":"흰색","accident":"무사고","perf":"성능있음 26.12.08","body_origin":"구조변경","payload":"2.5톤","note":"◈올뉴마이티 2.5톤카고트럭 ◈오토미션 오토미션 ◈저상타입 / 슈퍼캡 ◈적재함바닥+날개[치마]보강 중량구변완료 ◈법인신조차"},{"section":"top","plate":"85라1661","kind":"특장 3.5톤","title":"현대 올 뉴마이티 암롤/롤온 3.5톤","year":"2023년형","mileage":"24,962km","ton":"3.5톤","price":"6,950만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7404815.jpg","fuel":"경유","gear":"수동","color":"흰색","accident":"무사고","perf":"성능있음 26.12.01","payload":"3.5톤"},{"section":"top","plate":"93버0233","kind":"특장 5톤","title":"현대 파비스 5.5톤 프레스티지 장축","year":"2023년형","mileage":"41,130km","ton":"5톤","price":"8,350만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7339448.jpg","fuel":"경유","gear":"수동","color":"회색","perf":"성능있음 26.11.12","payload":"5톤"},{"section":"top","plate":"90버3852","kind":"특장 3.5톤","title":"타타대우 더쎈 4톤 3.5톤","year":"2023년형","mileage":"92,066km","ton":"3.5톤","price":"4,350만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7182781.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.09.17","payload":"3.5톤"},{"section":"top","plate":"80두2929","kind":"윙바디 3.5톤","title":"타타대우 더쎈 윙바디 3.5톤","year":"2023년형","mileage":"182,633km","ton":"3.5톤","price":"7,550만원","location":"경기 화성","cats":["윙바디"],"image":"listings_img/real_7122365.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.06.01","dim":{"len":6900,"w":2300,"h":2300},"pallets":12,"hp":226,"payload":"3.5톤","note":"냉장원바디[더센/펜타] * 길이 6900 폭 2300 높이 2300[12장] * ZF오토/226마력/에어브레이크 * 신조차 * 부가세별도"},{"section":"top","plate":"87구2926","kind":"냉동탑 3.5톤","title":"타타대우 더쎈 4톤 3.5톤","year":"2023년형","mileage":"188,415km","ton":"3.5톤","price":"7,350만원","location":"경기 화성","cats":["냉동탑"],"image":"listings_img/real_7122268.jpg","fuel":"경유","gear":"수동","color":"회색","accident":"무사고","perf":"성능있음 26.12.08","pallets":10,"payload":"3.5톤","note":"오토 에어브레이크 냉동탑 10장 조르다 투냉동탑차~"},{"section":"top","plate":"83주2219","kind":"집게차 5톤","title":"한국쓰리축 특장 크레인집게차 5톤","year":"2023년형","mileage":"197,627km","ton":"5톤","price":"11,800만원","location":"경기 화성","cats":["집게차","크레인","특장"],"image":"listings_img/real_7374619.jpg","fuel":"경유","gear":"오토","color":"흰색","accident":"무사고","perf":"성능있음 26.12.01","dim":{"len":8300},"body_origin":"구조변경","hp":300,"payload":"5톤","note":"1.3톤크레인집게차[히아브 13500XG/8.3m/인증차/ZF 12단 오토/300마력] * 일체형 방통 * 자동덮개교환"},{"section":"top","plate":"84모4001","kind":"크레인","title":"현대 파비스 카고크레인","year":"2023년형","mileage":"6,450km","ton":"","price":"가격 문의","location":"경기 화성","cats":["크레인"],"image":"listings_img/type_crane.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.12.01"},{"section":"top","plate":"96서8896","kind":"특장 3.5톤","title":"타타대우 더쎈 4톤 3.5톤","year":"2022년형","mileage":"11,580km","ton":"3.5톤","price":"5,250만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7165585.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.09.07","payload":"3.5톤"},{"section":"top","plate":"82루0883","kind":"크레인 5톤","title":"현대 파비스 카고크레인 5톤","year":"2022년형","mileage":"12,852km","ton":"5톤","price":"9,950만원","location":"경기 화성","cats":["크레인"],"image":"listings_img/real_7122620.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.08.10","payload":"5톤"},{"section":"top","plate":"82소3139","kind":"카고 9.5톤","title":"만트럭 중형카고 TGM 290 LX 9.5톤","year":"2022년형","mileage":"53,355km","ton":"9.5톤","price":"8,750만원","location":"경기 화성","cats":["카고"],"image":"listings_img/real_7122406.jpg","fuel":"경유","gear":"오토","color":"회색","accident":"무사고","perf":"성능있음 26.04.30","dim":{"len":7500,"w":2500},"hp":290,"payload":"9.5톤","note":"만트럭 TGM 9.5톤[한국상용] * 오토/290마력 * 길이 7m50 폭 2m50 * 파워게이트 * 에어서스/쓰리축/후축 * 적재함 철판/갈빗대 보강 * 냉장고/4"},{"section":"top","plate":"81조0408","kind":"카고 3.5톤","title":"타타대우 더쎈 4톤 장축 슬리퍼 3.5톤","year":"2022년형","mileage":"92,178km","ton":"3.5톤","price":"4,250만원","location":"경기 화성","cats":["카고"],"image":"listings_img/real_7215248.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.10.07","payload":"3.5톤"},{"section":"top","plate":"829나5700","kind":"익스탑 2.5톤","title":"현대 올 뉴마이티 2.5톤 슈퍼캡 장축저상","year":"2022년형","mileage":"212,787km","ton":"2.5톤","price":"4,550만원","location":"경기 화성","cats":["익스탑"],"image":"listings_img/real_7442577.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음","payload":"2.5톤"},{"section":"top","plate":"97루5618","kind":"특장 3.5톤","title":"현대 올 뉴마이티 3.5톤 슈퍼캡 장축고상","year":"2022년형","mileage":"250,326km","ton":"3.5톤","price":"3,700만원","location":"경기 화성","cats":["특장"],"image":"listings_img/real_7339762.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.12.01","payload":"3.5톤"},{"section":"top","plate":"96누2911","kind":"윙바디 5톤","title":"타타대우 프리마 윙바디 9.5톤","year":"2022년형","mileage":"414,153km","ton":"5톤","price":"7,350만원","location":"경기 화성","cats":["윙바디"],"image":"listings_img/real_7123061.jpg","fuel":"경유","gear":"수동","color":"청색","perf":"성능있음 26.08.10","dim":{"len":9500,"w":2600,"h":2400},"hp":320,"payload":"5톤","note":"9.5톤/내경제원[9500/2600/2400]/320마력"},{"section":"top","plate":"80머0223","kind":"크레인 5톤","title":"현대 파비스 카고크레인 5톤","year":"2021년형","mileage":"3,709km","ton":"5톤","price":"10,100만원","location":"경기 화성","cats":["크레인"],"image":"listings_img/real_7122301.jpg","fuel":"경유","gear":"수동","color":"흰색","perf":"성능있음 26.06.11","payload":"5톤","note":"신차급 광림1256 G2, S/D 중축"}],"bootstrap":true,"total_items":3277}
 </script>
 <!-- LISTINGS_JSON_END -->
 
@@ -2023,8 +2029,9 @@
   }
   function listingItems() { return (LISTING_DATA && LISTING_DATA.items) ? LISTING_DATA.items : []; }
   function itemHaystack(it) {
-    return [it.kind, it.title, it.year, it.mileage, it.ton, it.price, it.location, (it.cats || []).join(' '),
-      it.note || '', it.fuel || '', it.gear || '', it.color || '', it.accident || '', it.perf || ''].join(' ').toLowerCase();
+    return [it.kind, it.title, it.plate || '', it.payload || '', it.year, it.mileage, it.ton, it.price, it.location, (it.cats || []).join(' '),
+      it.note || '', it.fuel || '', it.gear || '', it.color || '', it.accident || '', it.perf || '',
+      it.body_origin || '', (it.hp ? it.hp + '마력' : ''), (it.pallets ? it.pallets + '장' : '')].join(' ').toLowerCase();
   }
   function searchTokens() { return searchQ.trim().toLowerCase().split(/\s+/).filter(Boolean); }
   function itemPasses(it, useRegion, useCat) {
@@ -2046,13 +2053,15 @@
   function listingCard(it, idx) {
     const cat = (it.cats && it.cats[0]) ? '<span class="lb-cat">' + homeEsc(it.cats[0]) + '</span>' : '';
     const img = it.image || '';
-    return '<article class="listing-card" role="button" tabindex="0" data-idx="' + idx + '" aria-label="' + homeEsc(it.kind + ' ' + it.title + ' 상세 보기') + '">'
+    const plateChip = it.plate ? '<span class="lc-plate">' + homeEsc(it.plate) + '</span>'
+      : '<span class="lc-plate lc-plate-na">번호판 확인</span>';
+    return '<article class="listing-card" role="button" tabindex="0" data-idx="' + idx + '" aria-label="' + homeEsc((it.plate ? it.plate + ' ' : '') + it.kind + ' ' + it.title + ' 상세 보기') + '">'
       + '<div class="lc-img-wrap">'
       + (img ? '<img class="lc-img" src="' + homeEsc(img) + '" alt="' + homeEsc(it.kind + ' ' + it.title) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.__dtFallbackImg;">' : '<div class="lc-noimg">이미지 준비중</div>')
       + sectionBadge(it) + cat
       + '</div>'
       + '<div class="lc-body">'
-      + '<div class="lc-kind">' + homeEsc(it.kind) + '</div>'
+      + '<div class="lc-topline">' + plateChip + '<span class="lc-kind">' + homeEsc(it.kind) + '</span></div>'
       + '<h3 class="lc-title">' + homeEsc(it.title) + '</h3>'
       + '<ul class="lc-meta">' + (it.location ? '<li>📍 ' + homeEsc(it.location) + '</li>' : '') + '<li>📅 ' + homeEsc(it.year || '-') + '</li><li>🛣️ ' + homeEsc(it.mileage || '-') + '</li><li>⚖️ ' + homeEsc(it.ton || '-') + '</li></ul>'
       + '<div class="lc-price">' + homeEsc(it.price || '가격 문의') + '</div>'
@@ -2138,21 +2147,43 @@
   if (recoMoreBtn) recoMoreBtn.addEventListener('click', () => { recoShown += RECO_STEP; renderHomeListings(false); });
 
   /* ----- 매물 상세 모달 ----- */
+  function dimSummaryText(it) {
+    const d = (it && it.dim) || {};
+    if (!d.len && !d.w && !d.h) return '상담 시 안내 (010-9379-9982)';
+    const parts = [['len', '길이'], ['w', '가로'], ['h', '세로']].map(function (pair) {
+      const v = d[pair[0]];
+      return v ? (pair[1] + ' ' + Number(v).toLocaleString('ko-KR') + 'mm') : (pair[1] + ' 상담 시 안내');
+    });
+    return parts.join(' × ');
+  }
   function listingInquiryMessage(it) {
     const lines = ['[디젤트럭유대리 문의] ' + (it.kind || '') + ' ' + (it.title || '')];
+    if (it.plate) lines.push('차량번호: ' + it.plate);
     const bits = [];
     if (it.location) bits.push(it.location);
     if (it.year) bits.push(it.year);
     if (it.mileage) bits.push(it.mileage);
-    if (it.ton) bits.push(it.ton);
+    if (it.payload || it.ton) bits.push('적재량 ' + (it.payload || it.ton));
     if (bits.length) lines.push(bits.join(' / '));
+    const specBits = [];
+    if (it.hp) specBits.push(it.hp + '마력');
+    if (it.body_origin) specBits.push(it.body_origin);
+    if (it.dim) specBits.push(dimSummaryText(it));
+    if (it.pallets) specBits.push('파렛트 ' + it.pallets + '장');
+    if (specBits.length) lines.push('제원: ' + specBits.join(' · '));
     if (it.price) lines.push('가격: ' + it.price);
     lines.push('상담 번호: 010-9379-9982');
     return lines.join('\n');
   }
   function specRows(it) {
-    const rows = [['차종', it.kind || '-']];
-    if (it.ton) rows.push(['톤수', it.ton]);
+    const rows = [];
+    rows.push(['차량번호', it.plate || '확인 가능']);
+    rows.push(['차종', it.kind || '-']);
+    rows.push(['적재량', it.payload || it.ton || '확인 가능']);
+    rows.push(['마력', it.hp ? (it.hp + '마력') : '확인 가능']);
+    rows.push(['정품/구조변경', it.body_origin || '확인 가능']);
+    rows.push(['적재함 치수', dimSummaryText(it)]);
+    rows.push(['파렛트 적재', it.pallets ? (it.pallets + '장') : '상담 시 안내']);
     if (it.year) rows.push(['연식', it.year]);
     if (it.mileage) rows.push(['주행거리', it.mileage]);
     if (it.fuel) rows.push(['연료', it.fuel]);
@@ -2190,6 +2221,12 @@
     }
     const kindEl = document.getElementById('dtModalKind');
     if (kindEl) kindEl.textContent = (it.location ? '📍 ' + it.location + ' · ' : '') + (it.kind || '');
+    const plateEl = document.getElementById('dtModalPlate');
+    if (plateEl) {
+      if (it.plate) { plateEl.textContent = it.plate; plateEl.classList.remove('lc-plate-na'); }
+      else { plateEl.textContent = '번호판 확인'; plateEl.classList.add('lc-plate-na'); }
+      plateEl.style.display = 'inline-flex';
+    }
     const titleEl = document.getElementById('dtModalTitle'); if (titleEl) titleEl.textContent = it.title || '';
     const priceEl = document.getElementById('dtModalPrice'); if (priceEl) priceEl.textContent = it.price || '가격 문의';
     const ptsEl = document.getElementById('dtModalPoints');
