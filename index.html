@@ -1001,6 +1001,35 @@
     .listing-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .section-head h2 { font-size: 21px; }
   }
+  /* 📋 필요 서류 안내 */
+  .docs-card { padding: 14px; }
+  .docs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .docs-head h2 { margin: 0; font-size: 18px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+  .docs-cats { margin-bottom: 8px; }
+  .docs-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .docs-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 12px; cursor: pointer; font-family: inherit; }
+  .docs-item:active { background: #EEF2F7; }
+  .docs-item-ico { font-size: 19px; flex: 0 0 auto; width: 26px; text-align: center; }
+  .docs-item-txt { min-width: 0; }
+  .docs-item b { display: block; font-size: 14px; font-weight: 900; color: var(--ink); line-height: 1.3; }
+  .docs-item small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 1px; }
+  .docs-item-arrow { margin-left: auto; color: var(--muted); font-weight: 900; }
+  .docs-help { margin: 10px 2px 0; font-size: 12px; color: var(--muted); font-weight: 700; line-height: 1.55; }
+  .docs-help a { color: #B45309; font-weight: 900; text-decoration: none; }
+  .docs-section-tag { display: inline-block; margin-bottom: 4px; padding: 2px 9px; border-radius: 999px; background: var(--amber-bg); color: #92400E; font-size: 11.5px; font-weight: 800; }
+  .docs-sec { margin-top: 8px; }
+  .docs-sec-t { margin: 0 0 4px; font-size: 13px; font-weight: 900; color: #B45309; }
+  .docs-list { margin: 0; padding: 0; list-style: none; }
+  .docs-list li { position: relative; padding: 6px 8px 6px 30px; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.5; border-bottom: 1px dashed var(--line); word-break: keep-all; }
+  .docs-list li:last-child { border-bottom: none; }
+  .docs-list li::before { content: attr(data-n); position: absolute; left: 4px; top: 7px; width: 20px; height: 20px; border-radius: 999px; background: var(--navy); color: #FCD34D; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .docs-caution { margin-top: 10px; padding: 10px 12px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; }
+  .docs-caution h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 900; color: #92400E; }
+  .docs-caution ul { margin: 0; padding-left: 16px; font-size: 12.5px; font-weight: 700; color: #78350F; line-height: 1.55; }
+  .docs-copy-btn { display: block; width: 100%; margin-top: 12px; padding: 12px; border-radius: 12px; border: 1.5px solid var(--navy); background: var(--surface); color: var(--navy); font-size: 14px; font-weight: 900; cursor: pointer; font-family: inherit; }
+  .docs-copy-btn.done { background: #ECFDF5; border-color: #6EE7B7; color: #047857; }
+  @media (min-width: 600px) { .docs-grid { grid-template-columns: 1fr 1fr; } }
+
 </style>
 </head>
 <body>
@@ -1133,6 +1162,42 @@
     <div class="home-cta-grid">
       <button type="button" class="home-link-card" data-goto="quote"><span class="hlc-ico">💰</span><span><b>내 차 팔기 10초 견적</b><small>차량·영업용 번호판 시세 무료 확인</small></span></button>
       <button type="button" class="home-link-card" data-goto="repair"><span class="hlc-ico">🔧</span><span><b>전국 정비·타이어 166곳</b><small>시/도·업종별로 바로 찾기</small></span></button>
+      <button type="button" class="home-link-card" id="homeDocsJump"><span class="hlc-ico">📋</span><span><b>📋 필요 서류 안내 24종</b><small>번호판 매매·임대·법인·주선·차고지 서류 체크리스트</small></span></button>
+    </div>
+
+    <!-- 📋 필요 서류 안내 -->
+    <div class="card docs-card" id="docsGuide">
+      <div class="docs-head">
+        <h2>📋 필요 서류 안내</h2>
+        <span class="section-sub">용도 탭 → 서류 이름을 누르면 체크리스트</span>
+      </div>
+      <div class="cat-chips docs-cats" id="docsCats" role="tablist" aria-label="서류 용도 분류"></div>
+      <div class="docs-grid" id="docsGrid"></div>
+      <p class="docs-help">서류가 헷갈리면 <a href="tel:01093799982">010-9379-9982</a> 또는 <a href="https://pf.kakao.com/_ADCDX/chat" target="_blank" rel="noopener">카톡</a>으로 물어보세요. 접수 전에 필요한 서류를 한 번에 정리해 드립니다.</p>
+    </div>
+
+    <!-- 필요 서류 상세 모달 -->
+    <div class="dt-modal" id="docsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="docsModalTitle">
+      <div class="dt-modal-backdrop" id="docsModalBackdrop"></div>
+      <div class="dt-modal-panel" role="document">
+        <button type="button" class="dt-modal-close" id="docsModalClose" aria-label="닫기">✕</button>
+        <div class="dt-modal-body docs-modal-body">
+          <div class="dt-modal-kind" id="docsModalCat"></div>
+          <h3 class="dt-modal-title" id="docsModalTitle"></h3>
+          <div class="docs-section-tag" id="docsModalSub"></div>
+          <div id="docsModalSections"></div>
+          <div class="docs-caution" id="docsModalCaution" style="display:none;">
+            <h4>⚠️ 꼭 확인하세요</h4>
+            <ul id="docsModalCautionList"></ul>
+          </div>
+          <button type="button" class="docs-copy-btn" id="docsModalCopy">📋 체크리스트 복사</button>
+          <div class="dt-modal-actions">
+            <a class="dt-act-call" href="tel:01093799982">📞 전화</a>
+            <a class="dt-act-kakao" id="docsModalKakao" href="https://pf.kakao.com/_ADCDX/chat" target="_blank" rel="noopener">💬 카톡</a>
+            <a class="dt-act-sms" id="docsModalSms" href="sms:01093799982">📩 문자</a>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="foot-note seo-foot">
@@ -2326,6 +2391,153 @@
   renderRegionChips();
   renderCatChips();
   renderHomeListings(true);
+
+
+  /* ===== 📋 필요 서류 안내 (용도별 체크리스트 · 모달 · 복사) ===== */
+  const DOCS_GUIDE = [{"id":"sell-number","cat":"개인 넘버","icon":"📤","title":"영업용넘버 판매서류","sub":"내 영업용 번호판을 팔 때","sections":[{"t":"","items":["자동차등록증 원본 or 사본 1부","화물운송허가증 ★원본 1부","운전면허증 사본 1부","사업자등록증 사본 1부","화물운송종사자 자격증명 ★(분실 시 재발급)","인감도장 지참 (계약서 날인)","지방세 납세증명서 1부","인감증명서 2부 (용도 없음·공공기관)","인감증명서 1부 (용도: 자동차매도용·매수자 기재) ★일단 생략, 추후 요청 시 발행"]}],"cautions":["지방세 납세증명서·인감증명서는 인터넷 주민센터 발급 가능","화물운송허가증과 인감증명서 주소가 같아야 함 (다르면 허가증 재발급 구청·시청)","협회비·미납금 납부 / 압류·저당·과태료 납부","자동차 검사 완료 후 진행 / 진행 중 주소변경 금지"]},{"id":"buy-number","cat":"개인 넘버","icon":"📥","title":"영업용넘버 구매서류","sub":"영업용 번호판을 살 때","sections":[{"t":"","items":["자동차등록증 1부 or 신차제작증","화물종사자자격증 1부 (사본·사무실 복사 가능)","운전면허증 1부 (사본)","인감도장 지참 (계약서 날인)","반명함사진 2장 (협회제출) — 디젤트럭 사진관 있음","운전경력증명서 1부 (용도: 공공기관 전체이력) — 주민센터 무인발급기 or 경찰서 민원실","기본증명서 1부 (상세발행)","인감증명서 3부 (용도 없음·공공기관)","인감증명서 1부 (용도: 자동차매도용·매수자 기재) ★일단 생략, 추후 요청 시 발행","주민등록등본 1부"]}],"cautions":["운전경력증명서·기본증명서·인감증명서·주민등록등본은 인터넷 주민센터 발급 가능","양도양수 기간: 용달 약 10일 / 개별 약 10~14일 소요","신차는 1번(자동차등록증 or 신차제작증) 생략"]},{"id":"no-owner-number","cat":"개인 넘버","icon":"🧑‍✈️","title":"영업용넘버 실차주X","sub":"명의자와 실제 기사가 다를 때","sections":[{"t":"명의자 서류","items":["인감증명서 3부 (일반)","인감증명서 1부 (나중에) - 매수자 기재","기본증명서 1부 (본적지 나오게)","등본 1부, 신분증 사본 1부","인감도장","차량등록증 사본"]},{"t":"기사 서류","items":["화물종사자자격증 사본 1부","운전면허증 사본 1부","운전경력증명서 1부 (경찰서 민원실) 전체이력","반명함사진 2장","등본 1부"]}]},{"id":"self-daepyeocha","cat":"대폐차","icon":"♻️","title":"영업용 본인대폐차 서류","sub":"본인 명의 차량을 대폐차할 때","sections":[{"t":"","items":["운송사업허가증 사본 1부","양쪽차량등록증 사본 1부","면허증 or 신분증 사본 1부","사업자등록증 사본 1부","인감증명서 2부","인감도장 1부","영업용 보험 담당자 연락처","변경차량 번호판 앞, 뒤 2개"]}]},{"id":"garage-extend","cat":"차고지","icon":"🅿️","title":"영업용차고지 연장서류","sub":"차고지 연장 신청할 때","sections":[{"t":"","items":["자동차 등록증 — 사진","화물운송허가증 — 사진","운전면허증 or 신분증 — 사진"]}]},{"id":"garage-install","cat":"차고지","icon":"🅿️","title":"차고지설치 구비서류","sub":"차고지 시설을 설치·신고할 때","sections":[{"t":"","items":["토지대장 1부","지적도등본 1부","건축물대장 1부","토지사용승낙서 1부 — 토지소유자 인감도장날인","토지약도 1부","토지소유자 인감증명서 1부","위임장 인감도장 날인 1부","토지소유자 신분증 사본 1부","자동차등록증 사본 1부"]}]},{"id":"inherit-number","cat":"상속·수출","icon":"📜","title":"상속된 넘버 서류","sub":"상속받은 영업용 번호판을 정리할 때","sections":[{"t":"","items":["자동차 등록증 원본 1부","화물운송허가증 원본 1부","인감증명서 2부 (일반인감)","인감증명서 1부 (매수자기재 추후첨부)","운전면허증 or 신분증 사본 1부","매매계약서 인감도장 날인","사업자등록증 사본 1부 (없을 시 X)"]}]},{"id":"export-personal","cat":"상속·수출","icon":"🚢","title":"개인차량 → 수출서류","sub":"개인 차량을 수출할 때","sections":[{"t":"","items":["차량등록증 1부","사업자사본 1부","신분증사본 1부","세금계산서 (영수발행)"]}]},{"id":"rental-noowner","cat":"임대넘버","icon":"🔑","title":"임대넘버서류 실차주X","sub":"임대번호판을 실차주(기사)가 따로 있을 때","sections":[{"t":"사업자 낼분 구비서류","items":["인감증명서 4부","등본 2부","통장사본 1부","인감도장 지참"]},{"t":"보증인 구비서류","items":["인감증명서 2부","등본 1부","인감도장 지참"]},{"t":"기사 서류","items":["화물종사자자격증 사본 1부","운전경력증명서 1부 (발급처: 경찰서 민원실)","운전면허증사본 1부","등본 1부","반명함사진 2장"]}]},{"id":"rental-contract-corp","cat":"임대넘버","icon":"🏢","title":"임대차계약 법인서류","sub":"법인과 임대차계약(번호판)을 할 때","sections":[{"t":"","items":["일반협회발행 ~폐차공문 1장","자동차 등록증","양도증명서 ~양도쪽법인도장날인","위임장 법인도장날인","법인 자동차매도 인감 (차량 양수인 인적사항 기재)","법인 사업자 사본","법인 등기부 등본","위수탁 해지 계약서 사본","현물출자 해지"]}]},{"id":"corp-rental-transfer","cat":"임대넘버","icon":"🏢","title":"법인(임대넘버) 양도서류","sub":"법인 임대번호판을 양도할 때","sections":[{"t":"","items":["일반협회발행 1장 (폐차공문원본)","자동차등록증 사본","상사매매계약서 2장 — 상사서식 (양도쪽~법인도장)","법인자동차매도용 인감 1통 (상사~인적사항 기재)","사업자등록증 사본","법인등기부등본 1부 (말소사항포함)"]}],"cautions":["위수탁/현물출자 해지 반드시 필요"]},{"id":"corp-rental-prepare","cat":"임대넘버","icon":"🏢","title":"법인(임대넘버) 구비서류","sub":"법인 임대번호판을 준비·인수할 때","sections":[{"t":"","items":["일반협회발행~ 폐차공문원본 1장","자동차등록증 사본","상사매매계약서 2장 — 상사서식 (양도쪽~법인도장)","법인자동차매도용 인감 1통 (상사~인적사항 기재)","사업자등록증사본","법인등기부등본 1부 (말소사항포함)"]}],"cautions":["위수탁/현물출자 해지 반드시 필요"]},{"id":"corp-number-buy","cat":"법인","icon":"🏢","title":"법인넘버 구매서류","sub":"법인 명의로 넘버를 살 때","sections":[{"t":"법인 서류","items":["법인인감증명 4부","등기부등본 2부","사업자사본 2부","법인인감도장 (계약서 날인)","이사회의록 (샘플참조)","자동차등록증 사본 1부","등기부등본 기재된 사람 모두 — 기본증명서 1부, 인감 1부씩"]},{"t":"운전자(기사) 구비서류","items":["화물운송자격증 사본 1부","운전면허증 사본 1부","운전경력증명서 1부 (발급처: 경찰서 민원실)","반명함사진 2장"]}]},{"id":"corp-general-takeover","cat":"법인","icon":"🏢","title":"법인일반화물 양수서류","sub":"법인 일반화물 허가를 양수할 때","sections":[{"t":"법인 서류","items":["법인인감 4통 (※ 안내판에 따라 6통)","법인자동차매도용 (~추후)","사업자등록증 사본","등기부등본 3부 (이사전원 주민등록번호 공개)","이사전원 기본증명서 (최초시)","이사전원 인감증명서 (최초시)","이사회의록 양수건","임대차 계약서 사본","차고지 확인서","법인도장"]},{"t":"운전자분","items":["사진 2장","운전면허증 사본","화물자격증 사본"]}],"cautions":["법인인감 통수는 4통판·6통판 두 가지 안내가 있음 — 접수 전 관할에 통수 확인"]},{"id":"corp-general-2trucks","cat":"법인","icon":"🏢","title":"법인일반 허가양수 2대 서류","sub":"법인 일반화물 허가를 2대 양수할 때","sections":[{"t":"법인 서류","items":["법인 인감 6통","법인 자동차 매도용 (추후발행)","사업자 등록증 사본","등기부등본 2부 (말소사항포함) — 이사전원 주민번호 공개","이사전원 기본증명서 (상세)","이사전원 인감증명서","이사 회의록 양수건","차고지 확인서 (2대 면적)","위수탁 계약서","위수탁 해지 계약서","법인 도장"]},{"t":"운전자분 2명","items":["사진 1장·운전면허증 사본","화물자격증 사본","서식 2세트"]}]},{"id":"corp-partial-takeover","cat":"법인","icon":"🏢","title":"법인 일부양수 구비서류","sub":"법인 허가 일부를 양수할 때","sections":[{"t":"법인 서류","items":["법인 인감 증명서 3부","법인 자동차 매도용 (추후발행)","사업자 등록증 사본","법인등기부등본 2부 (이사전원 주민번호 공개)","이사회의록 (영업용번호판 양수건)","사업계획서","기존 차량 현황 내역","차고지확인서 (면적)","위수탁계약서 (양식에 법인도장 날인)"]},{"t":"운전자분 구비서류","items":["사진 1장·운전면허증 사본","화물자격증 사본"]}]},{"id":"sangsa-to-corp","cat":"법인","icon":"🔁","title":"상사 → 법인 차량 이전","sub":"상사 차량을 법인으로 이전할 때","sections":[{"t":"","items":["사업자사본 1부","등기부등본 1부 (말소사항 포함)","법인 인감증명서 1부","보험 가입증명서 1부","차고지증명서 1부","법인인감도장 날인 (매매계약서 4곳)","인감도장지참"]}]},{"id":"corp-to-sangsa","cat":"법인","icon":"🔁","title":"법인차량 → 상사이전","sub":"법인 차량을 상사로 이전할 때","sections":[{"t":"","items":["사업자사본 1부","등기부등본 1부 (말소사항 포함)","법인 인감증명서 1부","법인인감도장 날인 (매매계약서 4곳)","세금계산서 (영수발행)"]}]},{"id":"broker-prepare","cat":"주선면허","icon":"📋","title":"주선면허 구비서류","sub":"개인 주선면허를 준비할 때","sections":[{"t":"","items":["인감증명서 1부","기본증명서 (상세) 1부","임대차 계약서 1부","건축물대장 (전유부) 1부","인감 도장","사업자 상호 미리 정하기"]}]},{"id":"broker-buy","cat":"주선면허","icon":"📋","title":"주선면허 구입서류","sub":"주선면허를 사서 인수할 때","sections":[{"t":"","items":["임대차 계약서 사본 1부","기본 증명서 1부","토지대장 1부","인감증명서 1부 (일반인감증명서)","건축물대장 1부 (근린생활시설)","인감도장 지참","사업자 상호 미리정하기"]}]},{"id":"corp-broker-prepare","cat":"주선면허","icon":"📋","title":"법인주선면허 구비서류","sub":"법인 주선면허를 준비할 때","sections":[{"t":"","items":["법인인감증명 1부","법인등기부등본 1부","법인사업자사본 1부","건축물대장 (전유부) 각 1부","등기부등본 등재된 분 각 1부 (기본증명서, 인감증명서)","법인인감도장 지참","사무실 임대차 계약서 사본","이사회의록 (샘플참조)"]}]},{"id":"corp-broker-sell","cat":"주선면허","icon":"📋","title":"법인주선면허 판매서류","sub":"법인 주선면허를 팔 때","sections":[{"t":"","items":["법인인감증명 1부","법인등기부등본 1부","사업자사본 1부","이사회의록 (샘플참조)","허가증 원본 1부","법인인감도장 (양도계약서 날인)"]}]},{"id":"foreigner-permit","cat":"외국인·재교부","icon":"🌏","title":"외국인 허가서류","sub":"외국인 명의로 화물운송 허가를 받을 때","sections":[{"t":"","items":["화물자동차 운수사업법에서 규정하는 결격사유에 해당되지 아니함을 증명하는 당해 국가의 정부, 기타 권한있는 기관이 발행한 서류","또는 공증인이 공증한 신청서의 진술서로서 재외공관공증법에 의하여 당해국가에 주재하는 대한민국공관의 영사관이 확인하는 서류"]}],"cautions":["가정법원발급: 후견 등기사항부존재증명서 (전부사항)"]},{"id":"cert-reissue","cat":"외국인·재교부","icon":"🪪","title":"자격증명 재교부","sub":"화물운송종사자 자격증명을 잃어버렸을 때","sections":[{"t":"제출 서류","items":["자동차 등록증 사본 1부","자동차 소유자 인감 1부","운송 사업 허가권 사본 1부"]},{"t":"함께 확인 (✔ 표시)","items":["운전면허증","화물 운송 종사자 자격증","사진 2매","✔ 표시는 본인일 경우 본인 것, 대리기사일 경우 기사분 것"]}]}];
+  const DOCS_CATS = ["전체", "개인 넘버", "임대넘버", "대폐차", "차고지", "상속·수출", "법인", "주선면허", "외국인·재교부"];
+  const DOCS_TEL = '01093799982';
+  const DOCS_KAKAO_URL = 'https://pf.kakao.com/_ADCDX/chat';
+  let docsActiveCat = '전체';
+  let docsModalOpen = false;
+  let docsCurrent = null;
+
+  function docsFind(id) { return DOCS_GUIDE.find(function (d) { return d.id === id; }) || null; }
+  function docsPlainText(d) {
+    var lines = ['[디젤트럭석사맨 · 필요 서류 안내]', '▶ ' + d.title + (d.sub ? ' — ' + d.sub : '')];
+    (d.sections || []).forEach(function (sec) {
+      if (sec.t) lines.push('◆ ' + sec.t);
+      (sec.items || []).forEach(function (it, i) { lines.push((i + 1) + ') ' + it); });
+    });
+    (d.cautions || []).forEach(function (c) { lines.push('⚠ ' + c); });
+    lines.push('상담: 010-9379-9982 / 카톡 pf.kakao.com/_ADCDX');
+    return lines.join('\n');
+  }
+  function renderDocsCats() {
+    var el = document.getElementById('docsCats');
+    if (!el) return;
+    el.innerHTML = DOCS_CATS.map(function (c) {
+      return '<button type="button" class="cat-chip' + (c === docsActiveCat ? ' active' : '') + '" data-dcat="' + homeEsc(c) + '">' + homeEsc(c) + '</button>';
+    }).join('');
+  }
+  function renderDocsGrid() {
+    var el = document.getElementById('docsGrid');
+    if (!el) return;
+    var list = DOCS_GUIDE.filter(function (d) { return docsActiveCat === '전체' || d.cat === docsActiveCat; });
+    el.innerHTML = list.map(function (d) {
+      return '<button type="button" class="docs-item" data-docid="' + homeEsc(d.id) + '">'
+        + '<span class="docs-item-ico" aria-hidden="true">' + d.icon + '</span>'
+        + '<span class="docs-item-txt"><b>' + homeEsc(d.title) + '</b><small>' + homeEsc(d.sub || '') + '</small></span>'
+        + '<span class="docs-item-arrow" aria-hidden="true">›</span></button>';
+    }).join('');
+  }
+  function renderDocsModal(d) {
+    var cat = document.getElementById('docsModalCat');
+    var title = document.getElementById('docsModalTitle');
+    var sub = document.getElementById('docsModalSub');
+    var secs = document.getElementById('docsModalSections');
+    var caution = document.getElementById('docsModalCaution');
+    var cautionList = document.getElementById('docsModalCautionList');
+    if (cat) cat.textContent = '📋 ' + d.cat;
+    if (title) title.textContent = d.title;
+    if (sub) { sub.textContent = d.sub || ''; sub.style.display = d.sub ? 'inline-block' : 'none'; }
+    if (secs) {
+      secs.innerHTML = (d.sections || []).map(function (sec) {
+        var h = sec.t ? '<h3 class="docs-sec-t">◆ ' + homeEsc(sec.t) + '</h3>' : '';
+        var lis = (sec.items || []).map(function (it, i) {
+          return '<li data-n="' + (i + 1) + '">' + homeEsc(it) + '</li>';
+        }).join('');
+        return '<div class="docs-sec">' + h + '<ul class="docs-list">' + lis + '</ul></div>';
+      }).join('');
+    }
+    if (caution && cautionList) {
+      var cs = d.cautions || [];
+      cautionList.innerHTML = cs.map(function (c) { return '<li>' + homeEsc(c) + '</li>'; }).join('');
+      caution.style.display = cs.length ? 'block' : 'none';
+    }
+    var copyBtn = document.getElementById('docsModalCopy');
+    if (copyBtn) { copyBtn.textContent = '📋 체크리스트 복사'; copyBtn.classList.remove('done'); }
+    var msg = docsPlainText(d);
+    var kakao = document.getElementById('docsModalKakao');
+    if (kakao) {
+      kakao.href = DOCS_KAKAO_URL;
+      kakao.onclick = function () {
+        try { Promise.resolve(copyText(msg)).then(function (ok) { if (ok && copyBtn) docsCopyFeedback(copyBtn, '복사 완료! 카톡에 붙여넣어 보내세요'); }); } catch (err) {}
+      };
+    }
+    var sms = document.getElementById('docsModalSms');
+    if (sms) { try { sms.href = buildSmsHref(msg); } catch (err) { sms.href = 'sms:' + DOCS_TEL; } }
+  }
+  function docsCopyFeedback(btn, label) {
+    if (!btn) return;
+    var prev = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', prev);
+    btn.textContent = '✅ ' + label;
+    btn.classList.add('done');
+    clearTimeout(btn._timer);
+    btn._timer = setTimeout(function () { btn.textContent = prev; btn.classList.remove('done'); }, 1800);
+  }
+  function openDocsModal(d) {
+    var modal = document.getElementById('docsModal');
+    if (!modal || !d) return;
+    docsCurrent = d;
+    renderDocsModal(d);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('dt-modal-open');
+    document.body.style.overflow = 'hidden';
+    docsModalOpen = true;
+  }
+  function closeDocsModal() {
+    var modal = document.getElementById('docsModal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (!modalOpen) {
+      document.body.classList.remove('dt-modal-open');
+      document.body.style.overflow = '';
+    }
+    docsModalOpen = false;
+  }
+  (function initDocsGuide() {
+    var catsEl = document.getElementById('docsCats');
+    var gridEl = document.getElementById('docsGrid');
+    if (!catsEl || !gridEl) return;
+    renderDocsCats();
+    renderDocsGrid();
+    catsEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-dcat]') : null;
+      if (!btn) return;
+      docsActiveCat = btn.getAttribute('data-dcat') || '전체';
+      renderDocsCats();
+      renderDocsGrid();
+    });
+    gridEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-docid]') : null;
+      if (!btn) return;
+      var d = docsFind(btn.getAttribute('data-docid'));
+      if (d) openDocsModal(d);
+    });
+    var closeBtn = document.getElementById('docsModalClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeDocsModal);
+    var backdrop = document.getElementById('docsModalBackdrop');
+    if (backdrop) backdrop.addEventListener('click', closeDocsModal);
+    var copyBtn = document.getElementById('docsModalCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      if (!docsCurrent) return;
+      try {
+        Promise.resolve(copyText(docsPlainText(docsCurrent))).then(function (ok) {
+          docsCopyFeedback(copyBtn, ok ? '복사 완료!' : '복사 실패 — 길게 눌러 복사하세요');
+        });
+      } catch (err) {}
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && docsModalOpen) closeDocsModal(); });
+    var jump = document.getElementById('homeDocsJump');
+    if (jump) jump.addEventListener('click', function () {
+      var el = document.getElementById('docsGuide');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
 
   // PWA: Service Worker 등록 + 앱 설치 안내
   (function () {
