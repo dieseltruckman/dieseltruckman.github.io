@@ -899,12 +899,13 @@
   .hero-btn-amber { background: #F59E0B; color: #0B1B36; }
   .hero-btn-kakao { background: var(--kakao); color: #191919; }
   .hero-btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-  .home-stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-  .home-stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 4px; text-align: center; }
+  .home-stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1.45fr; gap: 6px; margin-bottom: 12px; }
+  .home-stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 4px; text-align: center; min-width: 0; }
   .home-stat b { display: block; font-size: 17px; font-weight: 900; color: var(--navy); line-height: 1.2; }
   .home-stat span { font-size: 10.5px; color: var(--muted); font-weight: 700; }
   .home-stat-tel a { text-decoration: none; }
-  .home-stat-tel b { color: #B45309; font-size: 13.5px; }
+  .home-stat-tel b { color: #B45309; font-size: 12.5px; letter-spacing: -0.03em; white-space: nowrap; }
+  @media (max-width: 420px) { .top-tab { font-size: 11.5px; letter-spacing: -0.03em; } }
   .consult-sub { margin: -4px 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
   .consult-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .quick-consult .toast { background: #ECFDF5; color: #047857; border: 1px solid #6EE7B7; }
