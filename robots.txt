@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+User-agent: Yeti
+Allow: /
+Sitemap: https://dieseltruckman.github.io/sitemap.xml
