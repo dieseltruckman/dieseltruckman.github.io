@@ -1049,6 +1049,39 @@
   .fuel-modal-foot { margin: 12px 2px 0; font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.55; word-break: keep-all; }
   .fuel-modal-foot a { color: #B45309; font-weight: 900; text-decoration: none; }
 
+
+  /* 🏷️ 영업용 번호판 · 임대넘버 시세 (한눈표) */
+  .plate-card { padding: 14px; }
+  .plate-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+  .plate-title { margin: 0; font-size: 16.5px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+  .plate-badge { font-size: 10.5px; font-weight: 800; color: #92400E; background: var(--amber-bg); border: 1px solid #FDE68A; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .plate-date { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .plate-date b { color: var(--navy); }
+  .plate-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 4px 0 6px; font-size: 13px; font-weight: 900; color: var(--ink); }
+  .plate-sub span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .plate-buy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .plate-buy { background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .pb-name { display: block; font-size: 12.5px; font-weight: 900; color: var(--navy); line-height: 1.25; }
+  .pb-name small { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .pb-ton { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 1px; }
+  .pb-price { display: block; margin-top: 3px; font-size: 15px; font-weight: 900; color: #B45309; letter-spacing: -0.03em; white-space: nowrap; line-height: 1.2; }
+  .pb-price small { font-size: 10.5px; font-weight: 800; color: #92400E; margin-left: 1px; letter-spacing: 0; }
+  .plate-rent-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .plate-rent-table th { font-size: 10.5px; font-weight: 800; color: var(--muted); text-align: left; padding: 3px 2px 5px; border-bottom: 1.5px solid var(--line); }
+  .plate-rent-table td { padding: 7px 2px; border-bottom: 1px solid var(--line); font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .plate-rent-table tr:last-child td { border-bottom: 0; }
+  .plate-rent-table .c { text-align: center; }
+  .plate-rent-table .r { text-align: right; }
+  .plate-rent-table td.c b { color: #1D4ED8; font-weight: 900; }
+  .plate-note { margin-top: 8px; padding: 8px 10px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; font-size: 11.5px; font-weight: 700; color: #1E3A8A; line-height: 1.5; word-break: keep-all; }
+  .plate-note b { font-weight: 900; }
+  .plate-note .pn-fuel { display: block; margin-top: 3px; color: #92400E; }
+  .plate-fuel-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; margin-top: 8px; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 11px; background: var(--surface-2); color: var(--navy); font-family: inherit; font-size: 12.5px; font-weight: 900; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .plate-fuel-btn:active { background: #E2E8F0; }
+  .plate-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .plate-actions a { display: flex; align-items: center; justify-content: center; padding: 11px 4px; border-radius: 11px; font-size: 12.5px; font-weight: 900; text-decoration: none; white-space: nowrap; }
+  .plate-foot { margin-top: 7px; font-size: 10.5px; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.45; }
+  .plate-foot b { color: #B45309; }
 </style>
 </head>
 <body>
@@ -1096,6 +1129,75 @@
       <div class="home-stat"><b id="statTotal">-</b><span>전체 매물</span></div>
       <div class="home-stat home-stat-tel"><a href="tel:01093799982"><b>010-9379-9982</b><span>24시 상담</span></a></div>
     </div>
+
+    <!-- 🏷️ 영업용 번호판 · 임대넘버 시세 (한눈표) -->
+    <section class="card plate-card" id="platePriceCard" aria-labelledby="platePriceTitle">
+      <div class="plate-head">
+        <h2 class="plate-title" id="platePriceTitle">🏷️ 영업용 번호판 · 임대넘버 시세</h2>
+        <span class="plate-badge">매매 6종 · 임대 4종</span>
+      </div>
+      <div class="plate-date">기준일 <b>2026.12.14 (월)</b> · 매월 갱신 · 연식·취등록세에 따라 변동</div>
+
+      <div class="plate-sub">매매번호판 <span>전국 공통 시세 · 양도·양수</span></div>
+      <div class="plate-buy-grid">
+        <div class="plate-buy">
+          <span class="pb-name">개인소형 <small>용달</small></span>
+          <span class="pb-ton">1.4톤 이하</span>
+          <span class="pb-price">2,650~2,750<small>만 원</small></span>
+        </div>
+        <div class="plate-buy">
+          <span class="pb-name">개인중형 <small>개별</small></span>
+          <span class="pb-ton">1.5톤 ~ 16톤</span>
+          <span class="pb-price">1,900~2,100<small>만 원</small></span>
+        </div>
+        <div class="plate-buy">
+          <span class="pb-name">개인대형</span>
+          <span class="pb-ton">17톤 이상</span>
+          <span class="pb-price">2,800~3,200<small>만 원</small></span>
+        </div>
+        <div class="plate-buy">
+          <span class="pb-name">개별덤프</span>
+          <span class="pb-ton">덤프</span>
+          <span class="pb-price">3,600~3,800<small>만 원</small></span>
+        </div>
+        <div class="plate-buy">
+          <span class="pb-name">추레라</span>
+          <span class="pb-ton">트레일러</span>
+          <span class="pb-price">4,800~5,200<small>만 원</small></span>
+        </div>
+        <div class="plate-buy">
+          <span class="pb-name">주선면허</span>
+          <span class="pb-ton">화물운송 주선사업</span>
+          <span class="pb-price">6,400~6,600<small>만 원</small></span>
+        </div>
+      </div>
+
+      <div class="plate-sub" style="margin-top:12px;">임대번호판 <span>평균 T.O · 월 지입료 (VAT 별도)</span></div>
+      <table class="plate-rent-table">
+        <thead>
+          <tr><th>톤수</th><th class="c">평균 T.O</th><th class="r">월 지입료</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1톤 이하 ~ 3.5톤</td><td class="c"><b>150~250만</b></td><td class="r">25만 원</td></tr>
+          <tr><td>4.5톤 ~ 5톤</td><td class="c"><b>150~250만</b></td><td class="r">25만 원</td></tr>
+          <tr><td>5.5톤 ~ 13톤</td><td class="c"><b>150~250만</b></td><td class="r">25만 원</td></tr>
+          <tr><td>14톤 ~ 25톤</td><td class="c"><b>150~250만</b></td><td class="r">30만 원</td></tr>
+        </tbody>
+      </table>
+
+      <div class="plate-note">
+        🌏 <b>전국 17개 시·도 양도·양수 가능</b> — 번호판은 전국 어느 시·도로든 양도·양수 가능하고 시세는 전국 공통 기준이에요. 진행 전 <b>사용본거지 차고지 · 관할 구청(시·군·구) · 운송사(협회)</b> 신고를 확인하세요.
+        <span class="pn-fuel">⛽ 양도인의 유가보조금 부정수급 행정제재는 양수인에게 승계될 수 있어요.</span>
+      </div>
+      <button type="button" class="plate-fuel-btn" id="plateFuelBtn">⛽ 전국 17개 시·도 · 유가보조금 담당 240곳 보기 ›</button>
+
+      <div class="plate-actions">
+        <a class="dt-act-call" href="tel:01093799982">📞 전화</a>
+        <a class="dt-act-kakao" href="https://pf.kakao.com/_ADCDX/chat" target="_blank" rel="noopener">💬 카톡</a>
+        <a class="dt-act-sms" href="sms:01093799982">📩 문자</a>
+      </div>
+      <div class="plate-foot">번호판·임대 상담 <b>010-9379-9982</b> · 디젤트럭석사맨 · 차량 연식·운수회사·톤수에 따라 달라질 수 있어요</div>
+    </section>
 
     <!-- 빠른 상담 신청 -->
     <section class="card quick-consult" id="quickConsult">
@@ -1180,6 +1282,7 @@
 
     <div class="home-cta-grid">
       <button type="button" class="home-link-card" data-goto="quote"><span class="hlc-ico">💰</span><span><b>내 차 팔기 10초 견적</b><small>차량·영업용 번호판 시세 무료 확인</small></span></button>
+      <button type="button" class="home-link-card" id="homePlateJump"><span class="hlc-ico">🏷️</span><span><b>🏷️ 영업용 번호판 · 임대넘버 시세</b><small>매매 6종 · 임대 T.O·월 지입료 한눈표 (2026.12.14 기준)</small></span></button>
       <button type="button" class="home-link-card" data-goto="repair"><span class="hlc-ico">🔧</span><span><b>전국 정비·타이어 166곳</b><small>시/도·업종별로 바로 찾기</small></span></button>
       <button type="button" class="home-link-card" id="homeDocsJump"><span class="hlc-ico">📋</span><span><b>📋 필요 서류 안내 24종</b><small>번호판 매매·임대·법인·주선·차고지 서류 체크리스트</small></span></button>
       <button type="button" class="home-link-card" id="homeFuelJump"><span class="hlc-ico">⛽</span><span><b>⛽ 전국 유가보조금 담당(240곳)</b><small>사용본거지 시·군·구 검색 → 담당 부서 바로 전화</small></span></button>
@@ -2659,6 +2762,8 @@
     }
     var jump = document.getElementById('homeFuelJump');
     if (jump) jump.addEventListener('click', fuelOpen);
+    var plateFuelBtn = document.getElementById('plateFuelBtn');
+    if (plateFuelBtn) plateFuelBtn.addEventListener('click', fuelOpen);
     var closeBtn = document.getElementById('fuelModalClose');
     if (closeBtn) closeBtn.addEventListener('click', fuelClose);
     var back = document.getElementById('fuelModalBackdrop');
@@ -2673,6 +2778,16 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fuelModalOpen) fuelClose(); });
     window.__homeFuel = { open: fuelOpen, close: fuelClose, count: FUEL_ALL.length, filtered: fuelFiltered };
+  })();
+
+  // 🏷️ 번호판 시세 카드 바로가기
+  (function () {
+    var j = document.getElementById('homePlateJump');
+    var card = document.getElementById('platePriceCard');
+    if (!j || !card) return;
+    j.addEventListener('click', function () {
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { card.scrollIntoView(); }
+    });
   })();
 
   // PWA: Service Worker 등록 + 앱 설치 안내
