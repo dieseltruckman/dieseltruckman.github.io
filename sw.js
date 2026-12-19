@@ -1,12 +1,13 @@
 // 디젤트럭유대리 · PWA Service Worker (오프라인/캐시 최소 구성)
-const CACHE_NAME = 'dt-yudaeli-v1';
+const CACHE_NAME = 'dt-yudaeli-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon.png',
   './icon-192.png',
-  './og-cover.png'
+  './og-cover.png',
+  './ds-logo.gif'
 ];
 
 self.addEventListener('install', function (event) {
