@@ -1030,6 +1030,25 @@
   .docs-copy-btn.done { background: #ECFDF5; border-color: #6EE7B7; color: #047857; }
   @media (min-width: 600px) { .docs-grid { grid-template-columns: 1fr 1fr; } }
 
+  /* ⛽ 전국 유가보조금 담당 240곳 (검색 모달) */
+  .fuel-modal-sub { margin: 2px 0 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .fuel-search { width: 100%; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--surface-2); box-sizing: border-box; font-family: inherit; }
+  .fuel-search:focus { outline: none; border-color: var(--navy); background: var(--surface); }
+  .fuel-chips { display: flex; gap: 5px; overflow-x: auto; padding: 8px 0 6px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .fuel-chips .cat-chip { padding: 6px 11px; font-size: 12px; }
+  .fuel-count { margin: 2px 2px 6px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .fuel-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .fuel-item { display: flex; align-items: center; gap: 8px; padding: 10px 11px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-2); text-decoration: none; color: var(--ink); }
+  .fuel-item:active { background: #EEF2F7; border-color: var(--navy); }
+  .fuel-item-main { flex: 1; min-width: 0; }
+  .fuel-item-region { display: block; font-size: 13.5px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
+  .fuel-item-region b { display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 6px; background: var(--navy); color: #FCD34D; font-size: 10.5px; font-weight: 900; vertical-align: 1px; }
+  .fuel-item-dept { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+  .fuel-item-tel { flex: 0 0 auto; padding: 7px 9px; border-radius: 9px; background: var(--amber-bg); border: 1.5px solid #FCD34D; color: #92400E; font-size: 12.5px; font-weight: 900; white-space: nowrap; }
+  .fuel-empty { padding: 20px 10px; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.6; }
+  .fuel-modal-foot { margin: 12px 2px 0; font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .fuel-modal-foot a { color: #B45309; font-weight: 900; text-decoration: none; }
+
 </style>
 </head>
 <body>
@@ -1163,6 +1182,7 @@
       <button type="button" class="home-link-card" data-goto="quote"><span class="hlc-ico">💰</span><span><b>내 차 팔기 10초 견적</b><small>차량·영업용 번호판 시세 무료 확인</small></span></button>
       <button type="button" class="home-link-card" data-goto="repair"><span class="hlc-ico">🔧</span><span><b>전국 정비·타이어 166곳</b><small>시/도·업종별로 바로 찾기</small></span></button>
       <button type="button" class="home-link-card" id="homeDocsJump"><span class="hlc-ico">📋</span><span><b>📋 필요 서류 안내 24종</b><small>번호판 매매·임대·법인·주선·차고지 서류 체크리스트</small></span></button>
+      <button type="button" class="home-link-card" id="homeFuelJump"><span class="hlc-ico">⛽</span><span><b>⛽ 전국 유가보조금 담당(240곳)</b><small>사용본거지 시·군·구 검색 → 담당 부서 바로 전화</small></span></button>
     </div>
 
     <!-- 📋 필요 서류 안내 -->
@@ -1196,6 +1216,25 @@
             <a class="dt-act-kakao" id="docsModalKakao" href="https://pf.kakao.com/_ADCDX/chat" target="_blank" rel="noopener">💬 카톡</a>
             <a class="dt-act-sms" id="docsModalSms" href="sms:01093799982">📩 문자</a>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⛽ 전국 유가보조금 담당 상세 모달 -->
+    <div class="dt-modal" id="fuelModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fuelModalTitle">
+      <div class="dt-modal-backdrop" id="fuelModalBackdrop"></div>
+      <div class="dt-modal-panel" role="document">
+        <button type="button" class="dt-modal-close" id="fuelModalClose" aria-label="닫기">✕</button>
+        <div class="dt-modal-body">
+          <div class="dt-modal-kind">⛽ 전국 240곳 · 사용본거지(시·군·구) 관할</div>
+          <h3 class="dt-modal-title" id="fuelModalTitle">⛽ 전국 유가보조금 담당(240곳)</h3>
+          <p class="fuel-modal-sub">등록증·허가증의 <strong>사용본거지(시·군·구)</strong>를 검색해 관할 담당 부서로 바로 전화하세요. 항목을 누르면 전화 앱이 열립니다.</p>
+          <input type="search" id="fuelSearch" class="fuel-search" placeholder="🔍 시·도·시군구 검색 (예: 안산, 화성, 강남)" autocomplete="off" aria-label="유가보조금 담당 검색">
+          <div class="fuel-chips" id="fuelSidoChips" role="tablist" aria-label="시·도 선택"></div>
+          <div class="fuel-count" id="fuelCount"></div>
+          <div class="fuel-list" id="fuelList"></div>
+          <div class="fuel-empty" id="fuelEmpty" style="display:none;">검색 결과가 없어요.<br>다른 지역명으로 다시 찾아보세요.</div>
+          <p class="fuel-modal-foot">⛽ 유가보조금 통합 한도 확인 <a href="tel:1588-8713">1588-8713</a> · 양도인의 부정수급 행정제재는 양수인에게 승계될 수 있으니, 파는 분 동의를 받아 관할 시·군·구에 지급·부정수급 내역 조회를 요청하세요.</p>
         </div>
       </div>
     </div>
@@ -2537,6 +2576,103 @@
       var el = document.getElementById('docsGuide');
       if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+  })();
+
+  /* ===== ⛽ 전국 유가보조금 담당 240곳 (검색 모달 · tel 연결) ===== */
+  (function initHomeFuelContacts() {
+    if (typeof FUEL_CONTACTS === 'undefined') return;
+    var FUEL_SIDO_ORDER = Object.keys(FUEL_CONTACTS);
+    var FUEL_ALL = [];
+    FUEL_SIDO_ORDER.forEach(function (sido) {
+      (FUEL_CONTACTS[sido] || []).forEach(function (it) {
+        FUEL_ALL.push({ sido: sido, sigungu: it[0], dept: it[1], tel: it[2] });
+      });
+    });
+    var fuelState = { sido: '전체', q: '' };
+    var fuelModalOpen = false;
+    var modal = document.getElementById('fuelModal');
+    var searchEl = document.getElementById('fuelSearch');
+    var chipsEl = document.getElementById('fuelSidoChips');
+    var countEl = document.getElementById('fuelCount');
+    var listEl = document.getElementById('fuelList');
+    var emptyEl = document.getElementById('fuelEmpty');
+    if (!modal || !listEl) return;
+
+    function fuelNorm(s) {
+      return String(s == null ? '' : s).toLowerCase().replace(/[\s\-()·]/g, '');
+    }
+    function fuelRenderChips() {
+      if (!chipsEl) return;
+      var items = [{ k: '전체', n: FUEL_ALL.length }];
+      FUEL_SIDO_ORDER.forEach(function (s) { items.push({ k: s, n: (FUEL_CONTACTS[s] || []).length }); });
+      chipsEl.innerHTML = items.map(function (it) {
+        return '<button type="button" class="cat-chip' + (fuelState.sido === it.k ? ' active' : '') + '" data-fsido="' + homeEsc(it.k) + '">' + homeEsc(it.k) + ' <small>' + it.n + '</small></button>';
+      }).join('');
+    }
+    function fuelFiltered() {
+      var tokens = fuelState.q.trim().toLowerCase().split(/\s+/).map(fuelNorm).filter(function (t) { return t.length > 0; });
+      return FUEL_ALL.filter(function (r) {
+        if (fuelState.sido !== '전체' && r.sido !== fuelState.sido) return false;
+        if (!tokens.length) return true;
+        var hay = fuelNorm(r.sido + ' ' + r.sigungu + ' ' + r.dept + ' ' + r.tel);
+        return tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+      });
+    }
+    function fuelRenderList() {
+      var list = fuelFiltered();
+      var q = fuelState.q.trim();
+      if (countEl) {
+        countEl.textContent = (fuelState.sido === '전체' ? '전국' : fuelState.sido) + ' ' + list.length + '곳' + (q ? ' · "' + q + '" 검색 결과 (전국 ' + FUEL_ALL.length + '곳)' : '');
+      }
+      listEl.innerHTML = list.map(function (r) {
+        return '<a class="fuel-item" href="tel:' + homeEsc(r.tel) + '" aria-label="' + homeEsc(r.sido + ' ' + r.sigungu + ' ' + r.tel + ' 전화 걸기') + '">'
+          + '<span class="fuel-item-main">'
+          + '<span class="fuel-item-region"><b>' + homeEsc(r.sido) + '</b>' + homeEsc(r.sigungu) + '</span>'
+          + '<span class="fuel-item-dept">' + homeEsc(r.dept) + '</span>'
+          + '</span>'
+          + '<span class="fuel-item-tel">📞 ' + homeEsc(r.tel) + '</span>'
+          + '</a>';
+      }).join('');
+      if (emptyEl) emptyEl.style.display = list.length ? 'none' : 'block';
+    }
+    function fuelOpen() {
+      fuelState.sido = '전체';
+      fuelState.q = '';
+      if (searchEl) searchEl.value = '';
+      fuelRenderChips();
+      fuelRenderList();
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('dt-modal-open');
+      document.body.style.overflow = 'hidden';
+      fuelModalOpen = true;
+      if (searchEl) setTimeout(function () { try { searchEl.focus(); } catch (e) {} }, 80);
+    }
+    function fuelClose() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (!modalOpen && !docsModalOpen) {
+        document.body.classList.remove('dt-modal-open');
+        document.body.style.overflow = '';
+      }
+      fuelModalOpen = false;
+    }
+    var jump = document.getElementById('homeFuelJump');
+    if (jump) jump.addEventListener('click', fuelOpen);
+    var closeBtn = document.getElementById('fuelModalClose');
+    if (closeBtn) closeBtn.addEventListener('click', fuelClose);
+    var back = document.getElementById('fuelModalBackdrop');
+    if (back) back.addEventListener('click', fuelClose);
+    if (searchEl) searchEl.addEventListener('input', function () { fuelState.q = searchEl.value || ''; fuelRenderList(); });
+    if (chipsEl) chipsEl.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-fsido]') : null;
+      if (!b) return;
+      fuelState.sido = b.getAttribute('data-fsido') || '전체';
+      fuelRenderChips();
+      fuelRenderList();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fuelModalOpen) fuelClose(); });
+    window.__homeFuel = { open: fuelOpen, close: fuelClose, count: FUEL_ALL.length, filtered: fuelFiltered };
   })();
 
   // PWA: Service Worker 등록 + 앱 설치 안내
