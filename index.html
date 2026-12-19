@@ -947,7 +947,8 @@
   .listing-search:focus { outline: none; border-color: var(--navy); }
   .listing-card { cursor: pointer; }
   /* 매물 상세 모달 */
-  .dt-modal { position: fixed; inset: 0; z-index: 1200; display: none; }
+  .dt-modal { position: fixed; inset: 0; z-index: 100000; display: none; }
+  body.dt-modal-open .pwa-install { display: none !important; }
   .dt-modal.open { display: block; }
   .dt-modal-backdrop { position: absolute; inset: 0; background: rgba(3, 10, 24, 0.62); }
   .dt-modal-panel { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(560px, 100%); max-height: 92vh; overflow-y: auto; background: var(--surface); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.35); }
@@ -2206,6 +2207,7 @@
     if (sms) { try { sms.href = buildSmsHref(msg); } catch (err) { sms.href = 'sms:' + DT_CONTACT_TEL; } }
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('dt-modal-open');
     document.body.style.overflow = 'hidden';
     modalOpen = true;
   }
@@ -2214,6 +2216,7 @@
     if (!modal) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('dt-modal-open');
     document.body.style.overflow = '';
     modalOpen = false;
   }
