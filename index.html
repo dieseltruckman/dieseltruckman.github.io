@@ -365,6 +365,47 @@
     color: #fff;
     border: 1px solid rgba(255,255,255,0.28);
   }
+  .btn-share {
+    background: #10B981;
+    color: #052E1F;
+  }
+  .btn-sms {
+    background: #3B82F6;
+    color: #fff;
+  }
+  .send-guide {
+    display: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #D1FAE5;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .send-guide.show {
+    display: block;
+  }
+  .send-guide-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .send-guide-links a {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+  }
   .toast {
     display: none;
     margin-top: 8px;
@@ -900,7 +941,7 @@
     <label class="photo-drop" for="photoInput">
       <input type="file" id="photoInput" accept="image/*" multiple>
       <div class="photo-drop-title">📷 눌러서 6컷 선택 / 바로 찍기</div>
-      <div class="photo-drop-sub">6컷 다 없어도 있는 사진만 먼저 올려 주시면 바로 견적 봐드려요!</div>
+      <div class="photo-drop-sub">6컷 다 없어도 있는 사진만 먼저 올려 주시면 바로 견적 봐드려요!<br>선택한 사진은 아래 <strong>[사진·견적 한 번에 보내기]</strong> 또는 <strong>[카톡/문자 보내기]</strong>에서 바로 보내실 수 있어요</div>
     </label>
     <div class="photo-grid" id="photoGrid"></div>
   </div>
@@ -970,7 +1011,20 @@
     <div class="summary-box" id="summaryBox"></div>
 
     <div class="cta-stack">
-            <a class="btn btn-primary" href="tel:01093799982">📞 전화로 10초 만에 시세 듣기 (010-9379-9982)</a>
+      <button type="button" class="btn btn-share" id="shareAllBtn">📤 사진·견적 한 번에 보내기 (카톡·문자)</button>
+      <div class="two-col">
+        <a class="btn btn-kakao" id="kakaoSendBtn" style="font-size:12.5px; padding:11px 8px;" href="https://pf.kakao.com/_ADCDX/chat" target="_blank" rel="noopener">💬 카톡 채팅으로 보내기</a>
+        <a class="btn btn-sms" id="smsSendBtn" style="font-size:12.5px; padding:11px 8px;" href="sms:01093799982">📩 문자로 보내기</a>
+      </div>
+      <div class="toast" id="sendToast" role="status" aria-live="polite"></div>
+      <div class="send-guide" id="sendGuide">
+        <div id="sendGuideText"></div>
+        <div class="send-guide-links">
+          <a href="https://pf.kakao.com/_ADCDX/chat" target="_blank" rel="noopener">💬 카톡 채팅 열기</a>
+          <a id="smsGuideLink" href="sms:01093799982">📩 문자 앱 열기 (010-9379-9982)</a>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="tel:01093799982">📞 전화로 10초 만에 시세 듣기 (010-9379-9982)</a>
       <div class="two-col" style="margin-top:2px;">
         <a class="btn btn-copy" style="font-size:12.5px; padding:11px 8px;" href="https://www.gov.kr/">🏛️ 정부24 원부 무료조회</a>
         <a class="btn btn-copy" style="font-size:12.5px; padding:11px 8px;" href="https://www.ecar.go.kr/">🚗 자동차민원 원부조회</a>
@@ -1043,7 +1097,8 @@
     plate: '차+영업용넘버',
     plateKind: 'auto',
     detectedPlateType: '미입력',
-    photos: []
+    photos: [],
+    files: []
   };
 
   const quickSearchEl = document.getElementById('quickSearch');
@@ -1141,6 +1196,120 @@
     return lines.join('\n');
   }
 
+  /* ===== 사진·견적 바로 보내기 (공유/카톡/문자) ===== */
+  const KAKAO_CHAT_URL = 'https://pf.kakao.com/_ADCDX/chat';
+  const SMS_NUMBER = '01093799982';
+  const shareAllBtnEl = document.getElementById('shareAllBtn');
+  const kakaoSendBtnEl = document.getElementById('kakaoSendBtn');
+  const smsSendBtnEl = document.getElementById('smsSendBtn');
+  const smsGuideLinkEl = document.getElementById('smsGuideLink');
+  const sendToastEl = document.getElementById('sendToast');
+  const sendGuideEl = document.getElementById('sendGuide');
+  const sendGuideTextEl = document.getElementById('sendGuideText');
+  let sendToastTimer = null;
+
+  function showSendToast(text) {
+    if (!sendToastEl) return;
+    sendToastEl.textContent = text;
+    sendToastEl.classList.add('show');
+    clearTimeout(sendToastTimer);
+    sendToastTimer = setTimeout(() => sendToastEl.classList.remove('show'), 7000);
+  }
+
+  function showSendGuide(text) {
+    if (!sendGuideEl || !sendGuideTextEl) return;
+    sendGuideTextEl.textContent = text;
+    sendGuideEl.classList.add('show');
+  }
+
+  function legacyCopyText(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text)
+        .then(() => true)
+        .catch(() => legacyCopyText(text));
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+
+  function buildSmsHref(msg) {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const sep = isIOS ? '&' : '?';
+    return 'sms:' + SMS_NUMBER + sep + 'body=' + encodeURIComponent(msg);
+  }
+
+  function refreshSendLinks() {
+    const msg = buildMessage();
+    if (smsSendBtnEl) smsSendBtnEl.href = buildSmsHref(msg);
+    if (smsGuideLinkEl) smsGuideLinkEl.href = buildSmsHref(msg);
+  }
+
+  function canShareFiles(files) {
+    try {
+      return !!(files.length > 0 && navigator.share && navigator.canShare && navigator.canShare({ files }));
+    } catch (err) {
+      return false;
+    }
+  }
+
+  if (shareAllBtnEl) {
+    shareAllBtnEl.addEventListener('click', async () => {
+      const msg = buildMessage();
+      const files = state.files.slice();
+      if (canShareFiles(files)) {
+        try {
+          await navigator.share({ title: '내 트럭 견적 문의', text: msg, files });
+          showSendToast('공유 창이 열렸어요! 카톡·문자를 골라 보내 주세요');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      const ok = await copyText(msg);
+      if (ok && files.length > 0) {
+        showSendGuide('이 브라우저는 사진 파일을 함께 넘기는 공유를 지원하지 않아요. 견적 내용을 복사했으니 아래 카톡 채팅이나 문자(010-9379-9982)에 붙여넣고 사진을 직접 첨부해 주세요.');
+      } else if (ok) {
+        showSendGuide('견적 내용을 복사했어요! 사진을 추가하면 사진 파일까지 한 번에 보낼 수 있고, 지금은 아래 카톡 채팅이나 문자(010-9379-9982)에 붙여넣어 보내 주세요.');
+      } else if (files.length > 0) {
+        showSendGuide('이 브라우저는 사진 파일을 함께 넘기는 공유를 지원하지 않아요. 아래 카톡 채팅이나 문자(010-9379-9982)로 보내고 사진을 직접 첨부해 주세요. (견적 자동 복사가 안 되면 견적 요약을 길게 눌러 복사해 주세요)');
+      } else {
+        showSendGuide('아래 카톡 채팅이나 문자(010-9379-9982)로 보내 주세요. (견적 자동 복사가 안 되면 견적 요약을 길게 눌러 복사해 주세요)');
+      }
+      showSendToast(ok ? '견적 내용 복사 완료! 카톡·문자에 붙여넣어 주세요' : '카톡·문자 버튼을 눌러 견적 내용을 보내 주세요');
+    });
+  }
+
+  if (kakaoSendBtnEl) {
+    kakaoSendBtnEl.addEventListener('click', () => {
+      const msg = buildMessage();
+      copyText(msg).then(ok => {
+        if (ok) {
+          showSendToast('견적 내용이 복사됐어요! 열린 카톡 채팅방에 붙여넣기 + 사진 첨부해 주세요');
+        } else {
+          showSendGuide('견적 내용 자동 복사가 안 됐어요. 아래 견적 요약을 길게 눌러 복사한 뒤 열린 카톡 채팅방에 붙여넣어 주세요.');
+        }
+      });
+    });
+  }
+
   function updateSummary() {
     const isBuy = state.mode === 'buy';
     photoCardEl.style.display = isBuy ? 'none' : 'block';
@@ -1174,6 +1343,7 @@
     const photoCnt = state.photos.length > 0 ? ` (사진 ${state.photos.length}장 준비됨)` : '';
     document.getElementById('summaryText').textContent = debtInfo + photoCnt;
     summaryBox.textContent = buildMessage();
+    refreshSendLinks();
   }
 
   document.querySelectorAll('#modeGroup .pill').forEach(btn => {
@@ -1265,10 +1435,13 @@
   photoInput.addEventListener('change', (e) => {
     const files = Array.from(e.target.files || []);
     files.forEach(file => {
-      if (state.photos.length >= 6) return;
+      if (state.files.length >= 6) return;
+      const entry = { src: null, file };
+      state.photos.push(entry);
+      state.files.push(file);
       const reader = new FileReader();
       reader.onload = (ev) => {
-        state.photos.push(ev.target.result);
+        entry.src = ev.target.result;
         renderPhotos();
         updateSummary();
       };
@@ -1279,18 +1452,23 @@
 
   function renderPhotos() {
     photoGrid.innerHTML = '';
-    state.photos.forEach((src, idx) => {
+    state.photos.forEach((entry, idx) => {
+      if (!entry || !entry.src) return;
       const div = document.createElement('div');
       div.className = 'photo-item';
       const img = document.createElement('img');
-      img.src = src;
+      img.src = entry.src;
       img.alt = '차량 사진 ' + (idx + 1);
       const del = document.createElement('button');
       del.type = 'button';
       del.className = 'photo-del';
       del.textContent = '×';
       del.addEventListener('click', () => {
-        state.photos.splice(idx, 1);
+        const pi = state.photos.indexOf(entry);
+        if (pi === -1) return;
+        state.photos.splice(pi, 1);
+        const fi = state.files.indexOf(entry.file);
+        if (fi !== -1) state.files.splice(fi, 1);
         renderPhotos();
         updateSummary();
       });
